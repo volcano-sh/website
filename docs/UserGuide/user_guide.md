@@ -21,6 +21,7 @@ This section contains the User Guide for Volcano.
 * [NUMA Aware User Guide](./user_guide_how_to_use_numa_aware.md)
 * [Network Topology Aware Scheduling User Guide](./user_guide_how_to_use_network_topology_aware_scheduling.md)
 * [Nodegroup Plugin User Guide](./user_guide_how_to_use_nodegroup_plugin.md)
+* [PodGroup Anti-Affinity User Guide](./user_guide_how_to_use_podgroup_anti_affinity.md)
 * [Pytorch Plugin User Guide](./user_guide_how_to_use_pytorch_plugin.md)
 * [Ray Plugin User Guide](./user_guide_how_to_use_ray_plugin.md)
 * [Resource Strategy Fit Plugin User Guide](./user_guide_how_to_use_resource_strategy_fit_plugin.md)
