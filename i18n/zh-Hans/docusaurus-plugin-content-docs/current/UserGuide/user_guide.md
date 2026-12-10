@@ -21,6 +21,7 @@ sidebar_position: 5
 * [NUMA 感知调度用户指南](./user_guide_how_to_use_numa_aware.md)
 * [网络拓扑感知调度用户指南](./user_guide_how_to_use_network_topology_aware_scheduling.md)
 * [NodeGroup 插件用户指南](./user_guide_how_to_use_nodegroup_plugin.md)
+* [PodGroup Anti-Affinity User Guide](./user_guide_how_to_use_podgroup_anti_affinity.md)
 * [PyTorch 插件用户指南](./user_guide_how_to_use_pytorch_plugin.md)
 * [Ray 插件用户指南](./user_guide_how_to_use_ray_plugin.md)
 * [Resource Strategy Fit 插件用户指南](./user_guide_how_to_use_resource_strategy_fit_plugin.md)
