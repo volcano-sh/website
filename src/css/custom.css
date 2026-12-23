@@ -235,3 +235,8 @@ b, strong {
 .theme-edit-this-page {
   display: none !important;
 }
+
+[data-theme='dark'] .header-github-link,
+[data-theme='dark'] .header-x-link {
+  filter: invert(1);
+}

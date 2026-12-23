@@ -134,6 +134,7 @@ const config = {
       logo: {
         alt: "Volcano Logo",
         src: "img/landing/volcano_logo.png",
+        srcDark: 'img/landing/volcano_logo_light.png',
       },
       items: [
         {
