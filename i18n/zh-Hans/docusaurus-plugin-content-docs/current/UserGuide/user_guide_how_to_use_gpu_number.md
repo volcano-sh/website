@@ -138,7 +138,7 @@ EOF
 若上述 Pod 申请多张 GPU，每个 Pod 将独占对应 GPU 卡：
 
 ```shell script
-$ kubectl exec -ti  gpu-pod1 env
+$ kubectl exec -ti gpu-pod1 -- env
 ...
 NVIDIA_VISIBLE_DEVICES=0
 VOLCANO_GPU_ALLOCATED=1
