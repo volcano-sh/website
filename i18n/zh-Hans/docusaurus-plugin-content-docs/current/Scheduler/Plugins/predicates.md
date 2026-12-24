@@ -56,18 +56,25 @@ tiers:
 - plugins:
   - name: predicates
     arguments:
-      predicate.GPUSharingEnable: true
+      predicate.NodeAffinityEnable: true
       predicate.CacheEnable: true
-      predicate.ProportionalEnable: true
-      predicate.resources: nvidia.com/gpu
-      predicate.resources.nvidia.com/gpu.weight: 100
 ```
 
 | 参数 | 说明 | 默认值 |
 |-----------|-------------|---------| 
-| `predicate.GPUSharingEnable` | 启用 GPU 共享断言 | false |
-| `predicate.CacheEnable` | 启用断言缓存以提升性能 | true |
-| `predicate.ProportionalEnable` | 启用比例资源断言 | false |
+| `predicate.NodeAffinityEnable` | 启用节点亲和性断言 | true |
+| `predicate.NodePortsEnable` | 启用节点端口断言 | true |
+| `predicate.TaintTolerationEnable` | 启用污点和容忍断言 | true |
+| `predicate.PodAffinityEnable` | 启用 Pod 亲和性和反亲和性断言 | true |
+| `predicate.NodeVolumeLimitsEnable` | 启用节点卷数量限制断言 | true |
+| `predicate.VolumeRestrictionsEnable` | 启用存储卷限制断言 | true |
+| `predicate.VolumeZoneEnable` | 启用存储卷可用区断言 | true |
+| `predicate.PodTopologySpreadEnable` | 启用 Pod 拓扑分布断言 | true |
+| `predicate.VolumeBindingEnable` | 启用存储卷绑定断言 | true |
+| `predicate.DynamicResourceAllocationEnable` | 启用动态资源分配断言 | 与 `DynamicResourceAllocation` 特性门控一致 |
+| `predicate.CacheEnable` | 启用断言缓存以提升性能 | false |
+
+GPU 共享不是 `predicates` 插件的参数。请在 `deviceshare` 插件上使用 `deviceshare.GPUSharingEnable` 开启，参见 [GPU 共享指南](../../UserGuide/user_guide_how_to_use_gpu_sharing.md)。
 
 ## 示例
 

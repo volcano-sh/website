@@ -56,18 +56,25 @@ tiers:
 - plugins:
   - name: predicates
     arguments:
-      predicate.GPUSharingEnable: true
+      predicate.NodeAffinityEnable: true
       predicate.CacheEnable: true
-      predicate.ProportionalEnable: true
-      predicate.resources: nvidia.com/gpu
-      predicate.resources.nvidia.com/gpu.weight: 100
 ```
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
-| `predicate.GPUSharingEnable` | Enable GPU sharing predicate | false |
-| `predicate.CacheEnable` | Enable predicate caching for performance | true |
-| `predicate.ProportionalEnable` | Enable proportional resource predicate | false |
+| `predicate.NodeAffinityEnable` | Enable the node affinity predicate | true |
+| `predicate.NodePortsEnable` | Enable the node port predicate | true |
+| `predicate.TaintTolerationEnable` | Enable the taint and toleration predicate | true |
+| `predicate.PodAffinityEnable` | Enable the pod affinity and anti-affinity predicate | true |
+| `predicate.NodeVolumeLimitsEnable` | Enable the node volume limit predicate | true |
+| `predicate.VolumeRestrictionsEnable` | Enable the volume restriction predicate | true |
+| `predicate.VolumeZoneEnable` | Enable the volume zone predicate | true |
+| `predicate.PodTopologySpreadEnable` | Enable the pod topology spread predicate | true |
+| `predicate.VolumeBindingEnable` | Enable the volume binding predicate | true |
+| `predicate.DynamicResourceAllocationEnable` | Enable the dynamic resource allocation predicate | value of the `DynamicResourceAllocation` feature gate |
+| `predicate.CacheEnable` | Enable predicate caching | false |
+
+GPU sharing is not a `predicates` argument. Enable it with `deviceshare.GPUSharingEnable` on the `deviceshare` plugin, see the [GPU sharing guide](../../UserGuide/user_guide_how_to_use_gpu_sharing.md).
 
 ## Example
 
