@@ -138,7 +138,7 @@ EOF
 If the above pods claim multiple gpu cards, you can see each of them has exclusive gpu cards:
 
 ```shell script
-$ kubectl exec -ti  gpu-pod1 env
+$ kubectl exec -ti gpu-pod1 -- env
 ...
 NVIDIA_VISIBLE_DEVICES=0
 VOLCANO_GPU_ALLOCATED=1

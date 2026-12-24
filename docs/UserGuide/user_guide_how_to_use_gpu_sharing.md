@@ -161,14 +161,14 @@ EOF
 If only the above pods are claiming gpu resource in a cluster, you can see the pods sharing one gpu card:
 
 ```shell script
-$ kubectl exec -ti  gpu-pod1 env
+$ kubectl exec -ti gpu-pod1 -- env
 ...
 VOLCANO_GPU_MEMORY_TOTAL=11178
 VOLCANO_GPU_ALLOCATED=1024
 NVIDIA_VISIBLE_DEVICES=0
 ...
 
-$ kubectl exec -ti  gpu-pod1 env
+$ kubectl exec -ti gpu-pod1 -- env
 ...
 VOLCANO_GPU_MEMORY_TOTAL=11178
 VOLCANO_GPU_ALLOCATED=1024

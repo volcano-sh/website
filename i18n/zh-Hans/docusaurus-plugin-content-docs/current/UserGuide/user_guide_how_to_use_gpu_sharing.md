@@ -160,14 +160,14 @@ EOF
 若集群中仅上述 Pod 申请 GPU 资源，可见它们共享同一张 GPU 卡：
 
 ```shell script
-$ kubectl exec -ti  gpu-pod1 env
+$ kubectl exec -ti gpu-pod1 -- env
 ...
 VOLCANO_GPU_MEMORY_TOTAL=11178
 VOLCANO_GPU_ALLOCATED=1024
 NVIDIA_VISIBLE_DEVICES=0
 ...
 
-$ kubectl exec -ti  gpu-pod1 env
+$ kubectl exec -ti gpu-pod1 -- env
 ...
 VOLCANO_GPU_MEMORY_TOTAL=11178
 VOLCANO_GPU_ALLOCATED=1024
