@@ -126,17 +126,17 @@ metadata:
   name: tensorflow-dist-mnist
 spec:
   minAvailable: 3   # There must be at least 3 available pods.
-  schedulerName: volcano    // Scheduler specified
+  schedulerName: volcano    # Scheduler specified
   plugins:
     env: []
     svc: []
   policies: 
-    - event: PodEvicted // Restart the job when a pod is evicted.
+    - event: PodEvicted # Restart the job when a pod is evicted.
       action: RestartJob
   tasks:
-    - replicas: 1   // One ps pod specified
+    - replicas: 1   # One ps pod specified
       name: ps
-      template: // Definition of the ps pod
+      template: # Definition of the ps pod
         spec:
           containers:
             - command:
@@ -154,12 +154,12 @@ spec:
                   name: tfjob-port
               resources: {}
           restartPolicy: Never
-    - replicas: 2   // Two worker pods specified
+    - replicas: 2   # Two worker pods specified
       name: worker
       policies:
-        - event: TaskCompleted  // The job will be marked as completed when two worker pods finish tasks.
+        - event: TaskCompleted  # The job will be marked as completed when two worker pods finish tasks.
           action: CompleteJob
-      template: // Definition of worker pods
+      template: # Definition of worker pods
         spec:
           containers:
             - command:
@@ -212,7 +212,7 @@ spec:
       action: create
       successCondition: status.state.phase = Completed
       failureCondition: status.state.phase = Failed
-      manifest: |           // Definition of the VolcanoJob
+      manifest: |           # Definition of the VolcanoJob
         apiVersion: batch.volcano.sh/v1alpha1
         kind: Job
         metadata:

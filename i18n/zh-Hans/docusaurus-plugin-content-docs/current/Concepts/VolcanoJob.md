@@ -147,18 +147,18 @@ kind: Job
 metadata:
   name: tensorflow-dist-mnist
 spec:
-  minAvailable: 3   // 该job的3个pod必须都可用
-  schedulerName: volcano    // 指定volcano为调度器
+  minAvailable: 3   # 该job的3个pod必须都可用
+  schedulerName: volcano    # 指定volcano为调度器
   plugins:
     env: []
     svc: []
   policies:
-    - event: PodEvicted // 当pod被驱逐时，重启该job
+    - event: PodEvicted # 当pod被驱逐时，重启该job
       action: RestartJob
   tasks:
-    - replicas: 1   // 指定1个ps pod
+    - replicas: 1   # 指定1个ps pod
       name: ps
-      template: // ps pod的具体定义
+      template: # ps pod的具体定义
         spec:
           containers:
             - command:
@@ -176,12 +176,12 @@ spec:
                   name: tfjob-port
               resources: {}
           restartPolicy: Never
-    - replicas: 2   // 指定2个worker pod
+    - replicas: 2   # 指定2个worker pod
       name: worker
       policies:
-        - event: TaskCompleted  // 2个worker完成任务时认为该job完成任务
+        - event: TaskCompleted  # 2个worker完成任务时认为该job完成任务
           action: CompleteJob
-      template: // worker pod的具体定义
+      template: # worker pod的具体定义
         spec:
           containers:
             - command:
@@ -236,7 +236,7 @@ spec:
       action: create
       successCondition: status.state.phase = Completed
       failureCondition: status.state.phase = Failed
-      manifest: |           // Volcano Job的具体定义
+      manifest: |           # Volcano Job的具体定义
         apiVersion: batch.volcano.sh/v1alpha1
         kind: Job
         metadata:
