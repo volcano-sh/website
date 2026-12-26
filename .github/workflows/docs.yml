@@ -7,6 +7,21 @@ on:
     branches: [master]
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint Markdown files
+        uses: DavidAnson/markdownlint-cli2-action@v16
+        with:
+          globs: |
+            **/*.md
+            **/*.mdx
+            !node_modules/**
+            !.docusaurus/**
+            !build/**
+
   build:
     runs-on: ubuntu-latest
     steps:
