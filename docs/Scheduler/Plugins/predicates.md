@@ -12,6 +12,7 @@ The Predicates plugin calls various predicate functions with the pod and nodeInf
 - **PredicateFn**: A function that returns true if a node can accommodate a task, false otherwise
 
 The plugin evaluates multiple criteria:
+
 - Node resources (CPU, Memory, etc.)
 - Node conditions and taints
 - Pod affinity and anti-affinity rules
@@ -64,7 +65,7 @@ tiers:
 ```
 
 | Parameter | Description | Default |
-|-----------|-------------|---------|
+| ----------- | ------------- | --------- |
 | `predicate.GPUSharingEnable` | Enable GPU sharing predicate | false |
 | `predicate.CacheEnable` | Enable predicate caching for performance | true |
 | `predicate.ProportionalEnable` | Enable proportional resource predicate | false |

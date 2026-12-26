@@ -27,6 +27,7 @@ kubectl create secret generic ufm-credentials \
   --from-literal=password='your-ufm-password' \
   -n volcano-system
 ```
+
  > Note: Replace your-ufm-username and your-ufm-password with your actual UFM credentials, and adjust the namespace if needed.
 
 ### Example ConfigMap
@@ -70,39 +71,40 @@ data:
 
 ### Configuration Options
 
-*   `source`: The discovery source. Supported values are `ufm`, `roce`, and `label`.
-*   `enabled`: Whether the discovery source is enabled.
-*   `interval`: The interval between discovery operations. If not specified, the default value is 1 hour.
-*   `config`: The configuration for the discovery source. The configuration options vary depending on the discovery source.
-*   `credentials`: The credentials configuration for accessing the discovery source.
-      * `secretRef`: Reference to a Kubernetes Secret containing credentials.
-        * `name`: The name of the Secret.
-        * `namespace`: The namespace of the Secret.
+* `source`: The discovery source. Supported values are `ufm`, `roce`, and `label`.
+* `enabled`: Whether the discovery source is enabled.
+* `interval`: The interval between discovery operations. If not specified, the default value is 1 hour.
+* `config`: The configuration for the discovery source. The configuration options vary depending on the discovery source.
+* `credentials`: The credentials configuration for accessing the discovery source.
+  * `secretRef`: Reference to a Kubernetes Secret containing credentials.
+    * `name`: The name of the Secret.
+    * `namespace`: The namespace of the Secret.
 
 #### UFM Configuration Options
 
-*   `endpoint`: The UFM API endpoint.
-*   `insecureSkipVerify`: Whether to skip TLS certificate verification. This should only be used in development environments.
+* `endpoint`: The UFM API endpoint.
+* `insecureSkipVerify`: Whether to skip TLS certificate verification. This should only be used in development environments.
 
 #### RoCE Configuration Options(Currently not supported)
 
-*   `endpoint`: The RoCE API endpoint.
-*   `token`: The RoCE API token.
+* `endpoint`: The RoCE API endpoint.
+* `token`: The RoCE API token.
 
 #### Label Configuration Options
 
-*   `networkTopologyTypes`: The structure that supports different types of network topologies, including those for GPU, NPU, etc. Below is an example of the NPU cluster network topology.
-      * `topologyA2`: The network topology type of A2(Ascend 910B) cluster.
-        * `nodeLabel`: For the labels on a node, when there are multiple labels, hypernodes are constructed from bottom to top. The bottommost label is kubernetes.io/hostname, which is a standard built-in label key in Kubernetes, and the label above it is volcano.sh/tor, indicates which tor a node belongs to.  
-      * `topologyA3`: The network topology type of A3(Ascend 910C) cluster. 
-        * `nodeLabel`: For the labels on a node, when there are multiple labels, hypernodes are constructed from bottom to top. The bottommost label is kubernetes.io/hostname, which is a standard built-in label key in Kubernetes, and the label above it is volcano.sh/hypernode and volcano.sh/hypercluster, volcano.sh/hypernode indicates which hypernode a node belongs to, volcano.sh/hypercluster indicates which hypercluster a node belongs to.
- 
+* `networkTopologyTypes`: The structure that supports different types of network topologies, including those for GPU, NPU, etc. Below is an example of the NPU cluster network topology.
+  * `topologyA2`: The network topology type of A2(Ascend 910B) cluster.
+    * `nodeLabel`: For the labels on a node, when there are multiple labels, hypernodes are constructed from bottom to top. The bottommost label is kubernetes.io/hostname, which is a standard built-in label key in Kubernetes, and the label above it is volcano.sh/tor, indicates which tor a node belongs to.  
+  * `topologyA3`: The network topology type of A3(Ascend 910C) cluster.
+    * `nodeLabel`: For the labels on a node, when there are multiple labels, hypernodes are constructed from bottom to top. The bottommost label is kubernetes.io/hostname, which is a standard built-in label key in Kubernetes, and the label above it is volcano.sh/hypernode and volcano.sh/hypercluster, volcano.sh/hypernode indicates which hypernode a node belongs to, volcano.sh/hypercluster indicates which hypercluster a node belongs to.
+
 * ```text
         tier2                     s4                                 s5                         
                           /               \                   /              \                 
         tier1           s0                s1                 s2              s3              
                      /      \          /      \           /      \        /      \         
-                  node0    node1    node2    node3      node4   node5   node6   node7       
+                  node0    node1    node2    node3      node4   node5   node6   node7
+
 ```
 *                  
                The labels of each node in the cluster:
@@ -139,7 +141,7 @@ data:
 kubectl logs -n volcano-system -l app=volcano-controllers -c volcano-controllers | grep "Successfully started all network topology discoverers"
 ```
 
-2.  Check the created HyperNode resources.
+1. Check the created HyperNode resources.
 
 ```bash
 kubectl get hypernodes -l volcano.sh/network-topology-source=<source>
@@ -149,8 +151,8 @@ Replace `<source>` with the discovery source you configured, such as `ufm` or `l
 
 ## Troubleshooting
 
-*   If the discovery sources are not started successfully, check the Volcano controller logs for errors.
-*   If the HyperNode resources are not created, check the discovery source configuration and ensure that the discovery source is able to connect to the network topology data source.
+* If the discovery sources are not started successfully, check the Volcano controller logs for errors.
+* If the HyperNode resources are not created, check the discovery source configuration and ensure that the discovery source is able to connect to the network topology data source.
 
 ## Best Practices
 

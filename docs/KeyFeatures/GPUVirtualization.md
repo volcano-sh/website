@@ -7,9 +7,7 @@ sidebar_position: 8
 
 As AI applications proliferate, the demand for GPUs has surged due to their critical role in training complex models and executing high-performance inference. However, the high cost of GPUs necessitates maximizing their utilization in cloud-native environments. A common challenge is inefficient provisioning: a single GPU may be over-provisioned for smaller workloads or underutilized by larger ones that don't fully saturate its capacity.
 
-
 Volcano addresses this by providing robust virtual GPU (vGPU) scheduling capabilities, facilitating efficient sharing of physical GPUs among multiple containers and jobs. This significantly improves GPU utilization, reduces operational costs, and offers greater flexibility for diverse AI/ML workloads.
-
 
 Volcano simplifies GPU virtualization, enabling users to leverage advanced sharing mechanisms with minimal effort. Users simply define the desired GPU resources and preferred slicing method within their pod or job specifications, and Volcano manages the underlying orchestration.
 
@@ -43,23 +41,23 @@ To enable vGPU scheduling, the following components must be set up based on the 
 
 **Prerequisites**:
 
-  * NVIDIA driver > 440
-  * nvidia-docker > 2.0
-  * Docker configured with `nvidia` as the default runtime
-  * Kubernetes >= 1.16
-  * Volcano >= 1.9
+* NVIDIA driver > 440
+* nvidia-docker > 2.0
+* Docker configured with `nvidia` as the default runtime
+* Kubernetes >= 1.16
+* Volcano >= 1.9
 
-- **Install Volcano**:
+* **Install Volcano**:
 
   * Follow instructions in [Volcano Installer Guide](https://github.com/volcano-sh/volcano?tab=readme-ov-file#quick-start-guide)
 
-- **Install Device Plugin**:
+* **Install Device Plugin**:
 
   * Deploy [`volcano-vgpu-device-plugin`](https://github.com/Project-HAMi/volcano-vgpu-device-plugin)
 
   **Note:** the [vgpu device plugin yaml](https://github.com/Project-HAMi/volcano-vgpu-device-plugin/blob/main/volcano-vgpu-device-plugin.yml) also includes the ***Node GPU mode*** and the ***MIG geometry*** configuration. Please refer to the [vgpu device plugin config](https://github.com/Project-HAMi/volcano-vgpu-device-plugin/blob/main/doc/config.md).
 
-- **Validate Setup**:
+* **Validate Setup**:
   Ensure node allocatable resources include:
 
 ```yaml
@@ -67,7 +65,7 @@ To enable vGPU scheduling, the following components must be set up based on the 
   volcano.sh/vgpu-number: "8"
 ```
 
-- **Scheduler Config Update**:
+* **Scheduler Config Update**:
 
 ```yaml
 kind: ConfigMap
@@ -134,7 +132,7 @@ spec:
 
 ### Dynamic MIG Usage
 
-- **Enable MIG Mode**:
+* **Enable MIG Mode**:
 
 If you need to use MIG (Multi-Instance GPU), you must run the following command on the GPU node.
 
@@ -142,13 +140,13 @@ If you need to use MIG (Multi-Instance GPU), you must run the following command 
 sudo nvidia-smi -mig 1
 ```
 
-- **Geometry Config(Optional)**:
+* **Geometry Config(Optional)**:
 
-The volcano-vgpu-device-plugin automatically generates an initial MIG configuration, 
-which is stored in the `volcano-vgpu-device-config` ConfigMap under the `kube-system` namespace. 
+The volcano-vgpu-device-plugin automatically generates an initial MIG configuration,
+which is stored in the `volcano-vgpu-device-config` ConfigMap under the `kube-system` namespace.
 You can customize this configuration as needed. For more details, refer to the [vgpu device plugin yaml](https://github.com/Project-HAMi/volcano-vgpu-device-plugin/blob/main/volcano-vgpu-device-plugin.yml).
 
-- **Pod Spec with MIG Annotation**:
+* **Pod Spec with MIG Annotation**:
 
 ```yaml
 metadata:
@@ -185,7 +183,6 @@ Note: Actual memory allocated depends on best-fit MIG slice (e.g., request 3GB â
 | ----------- | ---------------- | ---------------- | ---------- | ------------------- | -------------------------- |
 | HAMI-core   | Software (VCUDA) | No               | No         | Yes                 | General workloads          |
 | Dynamic MIG | Hardware         | Yes              | Yes        | MIG-controlled      | Performance-sensitive jobs |
-
 
 ## Monitoring
 

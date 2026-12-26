@@ -3,17 +3,21 @@ title: "Hierarchical Queue"
 sidebar_position: 6
 ---
 ## Background
+
 In multi-tenant scenarios, queues are a core mechanism for achieving fair scheduling, resource isolation, and task priority control. However, in the current version of Volcano, queues only support a flat structure and lack hierarchical concepts. In practical applications, different queues often belong to different departments, with hierarchical relationships between departments, leading to more refined requirements for resource allocation and preemption. To address this, Volcano latest version introduces the hierarchical queue feature, significantly enhancing queue capabilities. With this feature, users can achieve finer-grained resource quota management and preemption strategies based on hierarchical queues, building a more efficient unified scheduling platform.
 
 For users using YARN, this feature allows seamless migration of big data workloads to Kubernetes clusters using Volcano. YARN's Capacity Scheduler already supports hierarchical queues, enabling cross-level resource allocation and preemption. Volcano latest version adopts a similar hierarchical queue design, providing more flexible resource management and scheduling strategies.
 
 ## Features Support
+
 - Supports configuring hierarchical relationships between queues.
 - Supports resource sharing and reclamation between tasks in cross-level queues.
 - Supports setting resource capability limits `capability` for each resource dimension, resource entitlements `deserved` (if the allocated resources of a queue exceed its `deserved` value, the queue's resources can be reclaimed), and reserved resources `guarantee` (resources reserved for the queue that cannot be shared with other queues).
 
 ## User Guide
+
 ### Scheduler Configuration
+
 In the new version, the hierarchical queue capability is built on the `capacity` plugin. The scheduler configuration needs to enable the `capacity` plugin, set `enableHierarchy` to `true`, and enable the `reclaim` action to support resource reclamation between queues. The scheduler configuration example is as follows:
 
 ```
@@ -40,14 +44,15 @@ data:
 ```
 
 ### Building Hierarchical Queues
+
 A new `parent` field has been added to the Queue spec to specify the parent queue:
 
 ```
 type QueueSpec struct {
     ...
-	// Parent defines the parent of the queue
-	// +optional
-	Parent string `json:"parent,omitempty" protobuf:"bytes,8,opt,name=parent"`
+ // Parent defines the parent of the queue
+ // +optional
+ Parent string `json:"parent,omitempty" protobuf:"bytes,8,opt,name=parent"`
     ...
 }
 ```

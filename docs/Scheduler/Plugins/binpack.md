@@ -54,7 +54,7 @@ tiers:
 ### Configuration Parameters
 
 | Parameter | Description | Default |
-|-----------|-------------|---------|
+| ----------- | ------------- | --------- |
 | `binpack.weight` | Overall weight of the Binpack plugin score | 1 |
 | `binpack.cpu` | Weight for CPU resource in scoring | 1 |
 | `binpack.memory` | Weight for Memory resource in scoring | 1 |

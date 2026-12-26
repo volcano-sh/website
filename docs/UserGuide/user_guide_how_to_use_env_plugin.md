@@ -5,18 +5,21 @@ title: "Volcano Job Plugin -- Env User Guide"
 
 
 ## Background
+
 **Env Plugin** is designed for business that a pod should be aware of its index in the task such as [MPI](https://www.open-mpi.org/)
 and [TensorFlow](https://tensorflow.google.cn/). The indices will be registered as **environment variables** automatically
-when the Volcano job is created. For example, a tensorflow job consists of *1* ps and *2* workers. And each worker maps 
+when the Volcano job is created. For example, a tensorflow job consists of *1* ps and *2* workers. And each worker maps
 to a slice of raw data. In order to make the workers be aware of its target slice, they get their index in the environment
 variables.
 
 ## Key Points
+
 * The index keys of the environment variables are `VK_TASK_INDEX` and `VC_TASK_INDEX`, they have the same value.
-* The value of the indices is a number which ranges from `0` to `length - 1`. The `length` equals to the number of replicas 
-of the task. It is also the index of the pod in the task. 
+* The value of the indices is a number which ranges from `0` to `length - 1`. The `length` equals to the number of replicas
+of the task. It is also the index of the pod in the task.
 
 ## Examples
+
 ```yaml
 apiVersion: batch.volcano.sh/v1alpha1
 kind: Job
@@ -77,28 +80,35 @@ spec:
               resources: {}
           restartPolicy: Never
 ```
-## Note:
-* When config env plugin in the tensorflow job above, all the pods will have 2 environment variables `VK_TASK_INDEX` and 
+
+## Note
+
+* When config env plugin in the tensorflow job above, all the pods will have 2 environment variables `VK_TASK_INDEX` and
 `VC_TASK_INDEX`. The environment variables registered in the `ps` pod are as follows.
+
 ```
 [root@tensorflow-dist-mnist-ps-0 /] env | grep TASK_INDEX
 VK_TASK_INDEX=0
 VC_TASK_INDEX=0
 ```
+
 * Considering the 2 workers, you will get that their names are `tensorflow-dist-mnist-worker-0` and
 `tensorflow-dist-mnist-worker-1`. And the corresponding values of the index environment variables are `0` and `1`.
+
 ```
 [root@tensorflow-dist-mnist-worker-0 /] env | grep TASK_INDEX
 VK_TASK_INDEX=0
 VC_TASK_INDEX=0
 ```
+
 ```
 [root@tensorflow-dist-mnist-worker-1 /] env | grep TASK_INDEX
 VK_TASK_INDEX=1
 VC_TASK_INDEX=1
 ```
 
-## Note:
+## Note
+
 * Because of historical reasons, environment variables `VK_TASK_INDEX` and `VC_TASK_INDEX` both exist, `VK_TASK_INDEX` will
 be **deprecated** in the future releases.
 * No value are needed when register env plugin in the volcano job.

@@ -48,7 +48,7 @@ Kubernetes >= 1.16
 Volcano >= 1.14  
 [ascend-docker-runtime](https://gitcode.com/Ascend/mind-cluster/tree/master/component/ascend-docker-runtime) (for HAMi Mode)
 
-### Install Volcano:
+### Install Volcano
 
 Follow instructions in Volcano Installer Guide
 

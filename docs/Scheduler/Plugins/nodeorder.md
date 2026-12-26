@@ -11,6 +11,7 @@ The Nodeorder plugin is a scheduling optimization strategy that scores nodes fro
 The Nodeorder plugin implements the **NodeOrderFn** to score all nodes for a task using a series of scoring algorithms. The node with the highest score is considered to be the most suitable node for the task.
 
 Scoring dimensions include:
+
 - **Affinity**: Node and pod affinity/anti-affinity scores
 - **LeastRequestedResource**: Prefers nodes with more available resources
 - **MostRequestedResource**: Prefers nodes with fewer available resources (consolidation)
@@ -24,6 +25,7 @@ The Nodeorder plugin provides scoring criteria across multiple dimensions for sc
 ### Workload Distribution
 
 By adjusting weights for different scoring dimensions, you can control how workloads are distributed across the cluster:
+
 - Use **LeastRequestedResource** to spread workloads evenly
 - Use **MostRequestedResource** to consolidate workloads (similar to Binpack)
 
@@ -57,7 +59,7 @@ tiers:
 ### Configuration Parameters
 
 | Parameter | Description | Default |
-|-----------|-------------|---------|
+| ----------- | ------------- | --------- |
 | `nodeorder.weight` | Overall weight of the Nodeorder plugin | 1 |
 | `nodeorder.leastrequested.enable` | Enable least requested resource scoring | true |
 | `nodeorder.mostrequested.enable` | Enable most requested resource scoring | false |

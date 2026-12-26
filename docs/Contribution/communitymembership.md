@@ -10,12 +10,11 @@ sidebar_position: 2
 This document gives a brief overview of the Volcano community roles and the requirements and responsibilities associated with them.
 
 | Role | Requirements | Responsibilities | Privileges |
-| -----| ---------------- | ------------ | -------|
-| [Member](#member) | Sponsored by 2 approvers, active in the community, has contributed to Volcano | Gets new contributors on board| Member of the Volcano GitHub organization |
+| ----- | ---------------- | ------------ | ------- |
+| [Member](#member) | Sponsored by 2 approvers, active in the community, has contributed to Volcano | Gets new contributors on board | Member of the Volcano GitHub organization |
 | [Approver](#approver) | Sponsored by 2 maintainers, has extensive experience and knowledge of a particular domain, has actively contributed to code and review | Reviews and approves contributions from community members | Has write access to specific packages in relevant repositories |
 | [Maintainer](#maintainer) | Sponsored by 2 owners, has shown good technical judgment in feature design/development and PR review | Release planning and feature development/maintenance | Has top-level write access to relevant repositories; name entry in the Maintainers file of the repositories |
 | [Owner](#owner) | Sponsored by 3 owners, has proven ability to lead the entire Volcano project | Drives the overall technical roadmap of the project and sets priorities of activities in release planning | Has admin access to the Volcano GitHub organization |
-
 
 **Note:** All Volcano community members must follow the Volcano [Code of Conduct](https://github.com/volcano-sh/website/blob/master/CODE_OF_CONDUCT.md).
 
@@ -24,17 +23,15 @@ This document gives a brief overview of the Volcano community roles and the requ
 Members are active participants in the community. They contribute by authoring PRs,
 reviewing issues/PRs or participating in community discussions on slack/mailing list.
 
-
 ### Requirements
 
 - Sponsored by 2 approvers
 - Has enabled two-factor authentication for GitHub account
 - Actively contributed to the community. Contributions include but are not limited to:
-    - Authoring PRs
-    - Reviewing issues/PRs authored by other community members
-    - Participating in community discussions on slack/mailing list
-    - Attending Volcano community meetings
-
+  - Authoring PRs
+  - Reviewing issues/PRs authored by other community members
+  - Participating in community discussions on slack/mailing list
+  - Attending Volcano community meetings
 
 ### Responsibilities and privileges
 
@@ -45,12 +42,10 @@ reviewing issues/PRs or participating in community discussions on slack/mailing 
 - Guides new contributors on maintaining docs/files
 - Helps/Motivates new members in contributing to Volcano
 
-
 ## Approver
 
 Approvers are active members who have extensive experience and knowledge of a particular domain.
 They have actively participated in the issue/PR reviews and have identified noteworthy issues during the reviews.
-
 
 ### Requirements
 
@@ -58,7 +53,6 @@ They have actively participated in the issue/PR reviews and have identified note
 - Has been a member for at least 2 months
 - Has reviewed a large number of PRs
 - Has good codebase knowledge
-
 
 ### Responsibilities and privileges
 
@@ -116,8 +110,4 @@ They have deep understanding of Volcano and the related domains, and have facili
 - May obtain admin access to relevant repositories as required
 - Participates & drives design/development of multiple features
 
-
 **Note:** These roles are applicable only to the Volcano Github organization and repositories. We are currently developing a formal process for review and acceptance into these roles.
-
-
-[two-factor authentication]: https://help.github.com/articles/about-two-factor-authentication

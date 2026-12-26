@@ -10,8 +10,7 @@ title: "NUMA Aware User Guide"
 
 - Enable cpu manager and set policy to "static"
 - Enable topology manager and set the policy option you want
-    
-    
+
     1. Set the above conditions by editing the kubelet configuration file
 
    ```
@@ -26,7 +25,7 @@ title: "NUMA Aware User Guide"
       cpu: 1000m
    ```
 
-   2. Restart kubelet to take effect <br/>
+   1. Restart kubelet to take effect <br/>
       Run the following:
 
       ```
@@ -195,8 +194,8 @@ spec:
 
 |worker node|allocatable cpu on NUMA node 0|allocatable cpu on NUMA node 2|
 |-----|----|-----|
-| node-1| 12 | 12|
-| node-2| 20 | 20|
+|node-1|12|12|
+|node-2|20|20|
 
 Submit a volcano job as the following:
 

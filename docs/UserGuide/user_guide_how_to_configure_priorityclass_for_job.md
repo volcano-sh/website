@@ -5,13 +5,16 @@ title: "How to configure priorityclass for job"
 
 
 ## Background
+
 When a user creates a job, if there is no `PriorityClassName` specified in the template of the task, the task will use the `PriorityClassName` specified by the job. The user can specify `PriorityClassName` in each task's template to override the configuration of job, so that priority can be configured separately for each task.
 
 ## Key Points
-- If the task does not specify `PriorityClassName` but the job does, the task will use the job's PriorityClass, and the `PreemptionPolicy` and priority value will also be the same as the job. 
+
+- If the task does not specify `PriorityClassName` but the job does, the task will use the job's PriorityClass, and the `PreemptionPolicy` and priority value will also be the same as the job.
 - When user needs to allow task in job to preempt other tasks if the resources are insufficient, a separate `PriorityClassName` must be set in the task's template, and **it is important to note that if there are multiple tasks that need to be set to different priorities, then user need to set the `PriorityClassName` for all of them**, otherwise the task that does not specify `PriorityClassName` will use the PriorityClass of the job it belongs to.
 
 ## Example
+
 ```yaml
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass

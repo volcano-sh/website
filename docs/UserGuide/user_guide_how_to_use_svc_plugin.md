@@ -104,7 +104,7 @@ spec:
           restartPolicy: Never
 ```
 
-## Note:
+## Note
 
 - Fields `hostname` and `subdomain` have been added to the pods under job `tensorflow-dist-mnist`. The following is part
   yaml of the `ps` pod.

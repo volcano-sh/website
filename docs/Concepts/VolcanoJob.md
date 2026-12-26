@@ -4,9 +4,11 @@ sidebar_position: 3
 ---
 
 ## Introduction
+
 VolcanoJob, referred to as vcjob, is a CRD object for Volcano. Different from a Kubernetes job, it provides more advanced features such as specified scheduler, minimum number of members, task definition, lifecycle management, specific queue, and specific priority. VolcanoJob is ideal for high performance computing scenarios such as machine learning, big data applications, and scientific computing.
 
 ## Example
+
 ```shell
 apiVersion: batch.volcano.sh/v1alpha1
 kind: Job
@@ -51,74 +53,101 @@ spec:
                   cpu: "1"
           restartPolicy: OnFailure
 ```
+
 ## Key Fields
+
 ### schedulerName
+
 `schedulerName` indicates the scheduler that will schedule the job. Currently, the value can be `volcano` or `default-scheduler`, with `volcano` selected by default.
 
 ### minAvailable
-`minAvailable` represents the minimum number of running pods required to run the job. Only when the number of running pods is not less than `minAvailable` can the job be considered as `running`. 
+
+`minAvailable` represents the minimum number of running pods required to run the job. Only when the number of running pods is not less than `minAvailable` can the job be considered as `running`.
 
 ### volumes
+
 `volumes` indicates the configuration of the volume to which the job is mounted. It complies with the volume configuration requirements in Kubernetes.
 
 ### tasks.replicas
+
 `tasks.replicas` indicates the number of pod replicas in a task.
 
 ### tasks.template
+
 `tasks.template` defines the pod configuration of a task. It is the same as a pod template in Kubernetes.
 
 ### tasks.policies
+
 `tasks.policies` defines the lifecycle policy of a task.
 
 ### policies
+
 `policies` defines the default lifecycle policy for all tasks when `tasks.policies` is not set.
   
 ### plugins
+
 `plugins` indicates the plugins used by Volcano when the job is scheduled.
 
 ### queue
-`queue` indicates the queue to which the job belongs. 
+
+`queue` indicates the queue to which the job belongs.
 
 ### priorityClassName
+
 `priorityClassName` indicates the priority of the job. It is used in preemptive scheduling.
 
 ### maxRetry
+
 `maxRetry` indicates the maximum number of retries allowed by the job.
 
 ## Status
+
 ### pending
+
 `pending` indicates that the job is waiting to be scheduled.
 
 ### aborting
+
 `aborting` indicates that the job is being aborted because of some external factors.
 
 ### aborted
+
 `aborted` indicates that the job has already been aborted because of some external factors.
 
 ### running
+
 `running` indicates that there are at least `minAvailable` pods running.
 
 ### restarting
+
 `restarting` indicates that the job is restarting.
 
 ### completing
-`completing` indicates that there are at least `minAvailable` pods in the `completing` state. The job is doing cleanup. 
+
+`completing` indicates that there are at least `minAvailable` pods in the `completing` state. The job is doing cleanup.
 
 ### completed
+
 `completed` indicates that there are at least `minAvailable` pods in the `completed` state. The job has completed cleanup.
 
 ### terminating
+
 `terminating` indicates that the job is being terminated because of some internal factors. The job is waiting pods to release resources.
 
 ### terminated
+
 `terminated` indicates that the job has already been terminated because of some internal factors.
 
 ### failed
-`failed` indicates that the job still cannot start after `maxRetry` tries. 
+
+`failed` indicates that the job still cannot start after `maxRetry` tries.
 
 ## Usage
+
 ### TensorFlow Workload
+
 Create a TensorFlow workload with a ps and three workers.
+
 ```shell
 apiVersion: batch.volcano.sh/v1alpha1
 kind: Job
@@ -178,8 +207,11 @@ spec:
               resources: {}
           restartPolicy: Never
 ```
+
 ### Argo Workload
+
 Create an argo workload with two pod replicas. The workload is considered normal when at least one pod replica works normally.
+
 ```shell
 apiVersion: argoproj.io/v1alpha1
 kind: Workflow
@@ -253,8 +285,11 @@ spec:
                       cpu: "100m"
                 restartPolicy: OnFailure
 ```  
+
 ### MindSpore Workload
+
 Create a MindSpore workload with eight pod replicas. The workload is considered normal when at least one pod replica works normally.
+
 ```shell
 apiVersion: batch.volcano.sh/v1alpha1
 kind: Job
@@ -290,8 +325,11 @@ spec:
           restartPolicy: OnFailure
 
 ```
+
 ## Note
+
 ### Supported Frameworks
+
 Volcano supports almost all mainstream computing frameworks including:
 
 1. [Spark](https://spark.apache.org/)
@@ -309,4 +347,5 @@ Volcano supports almost all mainstream computing frameworks including:
 13. [Cromwell](https://cromwell.readthedocs.io/)
 
 ### volcano or default-scheduler
+
 Volcano has been enhanced in batch computing when compared with default-scheduler. It is ideal for high performance computing scenarios such as machine learning, big data applications, and scientific computing.

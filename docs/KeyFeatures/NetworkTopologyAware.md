@@ -38,9 +38,9 @@ In this structure, the communication efficiency between nodes depends on the Hyp
 - **spec.members:** A group of child nodes under the HyperNode, which can be matched using a selector.
 - **spec.members[i].type:** The type of child node, supporting `Node` and `HyperNode`. When all child nodes are `Node`, the current HyperNode is a leaf node. When all child nodes are `HyperNode`, the current node is a non-leaf HyperNode.
 - **spec.members[i].selector:** Child node selector, supporting `exactMatch`, `regexMatch`, and `labelMatch`.
-    - `exactMatch` means exact matching, where the child node needs to fill in the full name of the HyperNode or Node.
-    - `regexMatch` means regular expression matching, where nodes matching the regular expression are treated as child nodes of the current HyperNode.
-    - `labelMatch` means matching by labels. Nodes with corresponding labels will be considered child nodes of the current HyperNode. An example configuration is:
+  - `exactMatch` means exact matching, where the child node needs to fill in the full name of the HyperNode or Node.
+  - `regexMatch` means regular expression matching, where nodes matching the regular expression are treated as child nodes of the current HyperNode.
+  - `labelMatch` means matching by labels. Nodes with corresponding labels will be considered child nodes of the current HyperNode. An example configuration is:
 
         ```yaml
         labelMatch:
@@ -55,8 +55,8 @@ In this structure, the communication efficiency between nodes depends on the Hyp
 Volcano Job and PodGroup can set the topology constraints of the job through the `networkTopology` field, supporting the following configurations:
 
 - **mode**: Supports `hard` and `soft` modes.
-    - `hard`: Hard constraint, tasks within the job must be deployed within the same HyperNode.
-    - `soft`: Soft constraint, tasks are deployed within the same HyperNode as much as possible.
+  - `hard`: Hard constraint, tasks within the job must be deployed within the same HyperNode.
+  - `soft`: Soft constraint, tasks are deployed within the same HyperNode as much as possible.
 - **highestTierAllowed**: Used with `hard` mode, indicating the highest tier of HyperNode allowed for job deployment. This field is not required when `mode` is `soft`.
 
 For example, the following configuration means the job can only be deployed within HyperNodes of tier 2 or lower, such as s4 and s5, and their child nodes s0, s1, s2, s3. Otherwise, the job will remain in the Pending state:
@@ -89,6 +89,7 @@ Through this automated discovery mechanism, users can focus on job scheduling co
 Volcano can be installed using either of the following methods:
 
 #### Using Helm (Recommended)
+
 ```bash
 helm repo add volcano-sh https://volcano-sh.github.io/helm-charts
 helm repo update
@@ -96,6 +97,7 @@ helm install volcano volcano-sh/volcano -n volcano-system --create-namespace --v
 ```
 
 #### Using YAML file
+
 ```bash
 kubectl apply -f https://raw.githubusercontent.com/volcano-sh/volcano/refs/heads/network-topology/installer/volcano-development.yaml
 ```
@@ -203,42 +205,42 @@ data:
 
 ##### Configuration Options
 
-*   `source`: The discovery source, e.g., `ufm`.
-*   `enabled`: Whether to enable this discovery source.
-*   `interval`: The time interval between discovery operations. If not specified, the default value is 1 hour.
-*   `config`: The configuration for the discovery source. Configuration options vary depending on the discovery source.
-*   `credentials`: Credential configuration for accessing the discovery source.
-    *   `secretRef`: Reference to a Kubernetes Secret containing credentials.
-        *   `name`: The name of the Secret.
-        *   `namespace`: The namespace of the Secret.
+- `source`: The discovery source, e.g., `ufm`.
+- `enabled`: Whether to enable this discovery source.
+- `interval`: The time interval between discovery operations. If not specified, the default value is 1 hour.
+- `config`: The configuration for the discovery source. Configuration options vary depending on the discovery source.
+- `credentials`: Credential configuration for accessing the discovery source.
+  - `secretRef`: Reference to a Kubernetes Secret containing credentials.
+    - `name`: The name of the Secret.
+    - `namespace`: The namespace of the Secret.
 
 ###### UFM Configuration Options
 
-*   `endpoint`: UFM API endpoint.
-*   `insecureSkipVerify`: Whether to skip TLS certificate verification. This should only be used in development environments.
+- `endpoint`: UFM API endpoint.
+- `insecureSkipVerify`: Whether to skip TLS certificate verification. This should only be used in development environments.
 
 ###### RoCE Configuration Options (Currently not supported)
 
-*   `endpoint`: RoCE API endpoint.
-*   `token`: RoCE API token.
+- `endpoint`: RoCE API endpoint.
+- `token`: RoCE API token.
 
 ###### Label Configuration Options
 
-*   `networkTopologyTypes`: The structure that supports different types of network topologies, including those for GPU, NPU, etc. Below is an example of the NPU cluster network topology.
-    * `topologyA2`: The network topology type of A2 (Ascend 910B) cluster.
-        * `nodeLabel`: For the labels on a node, when there are multiple labels, hypernodes are constructed from bottom to top. The bottommost label is `kubernetes.io/hostname`, which is a standard built-in label key in Kubernetes, and the label above it is `volcano.sh/tor`, indicates which tor a node belongs to.
-    * `topologyA3`: The network topology type of A3 (Ascend 910C) cluster.
-        * `nodeLabel`: For the labels on a node, when there are multiple labels, hypernodes are constructed from bottom to top. The bottommost label is `kubernetes.io/hostname`, which is a standard built-in label key in Kubernetes, and the label above it is `volcano.sh/hypernode` and `volcano.sh/hypercluster`, `volcano.sh/hypernode` indicates which hypernode a node belongs to, and `volcano.sh/hypercluster` indicates which hypercluster a node belongs to.
+- `networkTopologyTypes`: The structure that supports different types of network topologies, including those for GPU, NPU, etc. Below is an example of the NPU cluster network topology.
+  - `topologyA2`: The network topology type of A2 (Ascend 910B) cluster.
+    - `nodeLabel`: For the labels on a node, when there are multiple labels, hypernodes are constructed from bottom to top. The bottommost label is `kubernetes.io/hostname`, which is a standard built-in label key in Kubernetes, and the label above it is `volcano.sh/tor`, indicates which tor a node belongs to.
+  - `topologyA3`: The network topology type of A3 (Ascend 910C) cluster.
+    - `nodeLabel`: For the labels on a node, when there are multiple labels, hypernodes are constructed from bottom to top. The bottommost label is `kubernetes.io/hostname`, which is a standard built-in label key in Kubernetes, and the label above it is `volcano.sh/hypernode` and `volcano.sh/hypercluster`, `volcano.sh/hypernode` indicates which hypernode a node belongs to, and `volcano.sh/hypercluster` indicates which hypercluster a node belongs to.
 
 ##### Verification
 
-1.  Check the Volcano controller logs to ensure that the discovery sources are started successfully.
+1. Check the Volcano controller logs to ensure that the discovery sources are started successfully.
 
 ```bash
 kubectl logs -n volcano-system -l app=volcano-controllers -c volcano-controllers | grep "Successfully started all network topology discoverers"
 ```
 
-2.  Check the created HyperNode resources.
+1. Check the created HyperNode resources.
 
 ```bash
 kubectl get hypernodes -l volcano.sh/network-topology-source=<source>
@@ -248,9 +250,8 @@ Replace `<source>` with the discovery source you configured, such as `ufm`.
 
 ##### Troubleshooting
 
-*   If the discovery sources are not started successfully, check the Volcano controller logs for errors.
-*   If the HyperNode resources are not created, check the discovery source configuration and ensure that the discovery source is able to connect to the network topology data source.
-
+- If the discovery sources are not started successfully, check the Volcano controller logs for errors.
+- If the HyperNode resources are not created, check the discovery source configuration and ensure that the discovery source is able to connect to the network topology data source.
 
 > **If users want to implement their own HyperNode discoverer, please refer to: [HyperNode Discoverer Development Guide](https://github.com/volcano-sh/volcano/blob/master/docs/design/hyperNode-auto-discovery.md#discoverer)**
 
@@ -427,21 +428,21 @@ Since the `spec.networkTopology.highestTierAllowed` of the Job is set to 2, the 
 
 ### Hard Mode, Soft Mode Selection and Scheduling Overview
 
-*   **`hard` Mode**:
-    *   All tasks in a job must be scheduled within a single HyperNode tier (or lower) defined by `spec.networkTopology.highestTierAllowed`. If a HyperNode satisfying this constraint cannot be found, the job will remain pending. This mode is suitable for scenarios with strict network topology requirements.
-*   **`soft` Mode**:
-    *   The scheduler will make a best effort to schedule all tasks of a job into the same HyperNode to optimize network performance. However, if resource demands cannot be met within a single HyperNode, tasks are allowed to be scheduled across different HyperNodes to ensure the job can run. This mode is suitable for scenarios desiring network performance optimization while accepting some scheduling flexibility.
-*   **Scheduling Plugin and Basic Scoring Logic**:
-    *   Network topology-aware scheduling relies on the `network-topology-aware` plugin. The plugin scoring logic:
-        1.  The lower the tier of a HyperNode, the higher its score.
-        2.  If multiple HyperNodes have the same tier, the HyperNode with more Pods already successfully scheduled for the job will receive a higher score.
+- **`hard` Mode**:
+  - All tasks in a job must be scheduled within a single HyperNode tier (or lower) defined by `spec.networkTopology.highestTierAllowed`. If a HyperNode satisfying this constraint cannot be found, the job will remain pending. This mode is suitable for scenarios with strict network topology requirements.
+- **`soft` Mode**:
+  - The scheduler will make a best effort to schedule all tasks of a job into the same HyperNode to optimize network performance. However, if resource demands cannot be met within a single HyperNode, tasks are allowed to be scheduled across different HyperNodes to ensure the job can run. This mode is suitable for scenarios desiring network performance optimization while accepting some scheduling flexibility.
+- **Scheduling Plugin and Basic Scoring Logic**:
+  - Network topology-aware scheduling relies on the `network-topology-aware` plugin. The plugin scoring logic:
+        1. The lower the tier of a HyperNode, the higher its score.
+        2. If multiple HyperNodes have the same tier, the HyperNode with more Pods already successfully scheduled for the job will receive a higher score.
 
 ### HyperNode Auto-Discovery Practices
 
-* Volcano uses Kubernetes-standard Secrets to store sensitive credential information (username/password or token). For more stringent key encryption requirements, users should consider additional mechanisms like [Encrypting Secret Data at Rest](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/).
-* The credential Secrets can be placed in a specified namespace for better isolation.
-* For UFM discoverer, the controller only needs read access to the specific Secret containing credentials.
-* When deploying in production environments, proper RBAC policies should be configured to limit access to Secrets.
-* TLS certificate verification should be enabled in production environments to prevent MITM attacks.
-* Monitor the Volcano controller logs for errors.
-* Set a reasonable discovery interval to avoid overloading the network topology data source.
+- Volcano uses Kubernetes-standard Secrets to store sensitive credential information (username/password or token). For more stringent key encryption requirements, users should consider additional mechanisms like [Encrypting Secret Data at Rest](https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/).
+- The credential Secrets can be placed in a specified namespace for better isolation.
+- For UFM discoverer, the controller only needs read access to the specific Secret containing credentials.
+- When deploying in production environments, proper RBAC policies should be configured to limit access to Secrets.
+- TLS certificate verification should be enabled in production environments to prevent MITM attacks.
+- Monitor the Volcano controller logs for errors.
+- Set a reasonable discovery interval to avoid overloading the network topology data source.

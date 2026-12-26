@@ -14,11 +14,13 @@ You need the following installed locally:
 - [npm](https://www.npmjs.com/) (comes bundled with Node.js)
 
 **Mac OS X:**
+
 ```bash
 brew install node
 ```
 
 **Debian / Ubuntu:**
+
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt-get install -y nodejs
@@ -29,6 +31,7 @@ sudo apt-get install -y nodejs
 Download the installer from [https://nodejs.org](https://nodejs.org) and run it.
 
 Verify your installation:
+
 ```bash
 node --version
 npm --version
@@ -76,15 +79,16 @@ Here's a quick guide to adding or updating docs and previewing your changes loca
 
 7. Open a pull request on GitHub. See [GitHub's documentation on creating pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) for more details.
 
-
 ### Production build
 
 To generate a full production build (useful for catching broken links or build errors):
+
 ```bash
 npm run build
 ```
 
 You can serve the production build locally with:
+
 ```bash
 npm run serve
 ```
@@ -135,16 +139,19 @@ website/
 1. Pick the category folder your doc belongs to under `docs/` (e.g., `docs/UserGuide/`, `docs/Concepts/`).
 2. Create a new `.md` file in that folder.
 3. Add YAML front matter at the top of the file:
+
    ```yaml
    ---
    title: "Your Page Title"
    sidebar_position: 3
    ---
    ```
+
 4. Write your content in Markdown below the front matter.
 5. The sidebar is auto-generated from the directory structure, so your new doc will show up automatically.
 
 Each category folder contains a `_category_.json` file that controls the category label and its position in the sidebar:
+
 ```json
 {
   "label": "Key Features",
@@ -152,7 +159,7 @@ Each category folder contains a `_category_.json` file that controls the categor
 }
 ```
 
-### Chinese translations
+### Chinese translations (docs)
 
 To add a Chinese translation:
 
@@ -167,6 +174,7 @@ To add a Chinese translation:
 
 1. Create a new `.md` file in the `blog/` directory.
 2. Add YAML front matter at the top of the file:
+
    ```yaml
    ---
    title: "Your Blog Post Title"
@@ -176,11 +184,12 @@ To add a Chinese translation:
    tags: ["release"]
    ---
    ```
+
    The `authors` field must match a key defined in `blog/authors.yml`.
 
 3. Use `<!-- truncate -->` to mark where the preview snippet ends on the blog listing page.
 
-### Chinese translations
+### Chinese translations (blog)
 
 To add a Chinese translation of a blog post:
 
@@ -232,6 +241,7 @@ The Docusaurus versioning command does not handle i18n files. You must manually 
    ```
 
    On Windows (PowerShell):
+
    ```powershell
    Copy-Item -Recurse i18n/zh-Hans/docusaurus-plugin-content-docs/current i18n/zh-Hans/docusaurus-plugin-content-docs/version-v1.13.0
    ```
@@ -260,6 +270,20 @@ After archiving both English and Chinese docs:
 > **Note:** After archiving, the `docs/` folder and `i18n/.../current/` folder continue to be the working directories for the *next* release. All new documentation changes should go into those directories.
 
 For more details on how Docusaurus versioning works, see the [official Docusaurus versioning documentation](https://docusaurus.io/docs/versioning).
+
+## Linting Markdown files
+
+To check for Markdown linting issues in `docs/`:
+
+```bash
+npx markdownlint-cli2 "docs/**/*.md" "docs/**/*.mdx"
+```
+
+To automatically fix auto-fixable issues:
+
+```bash
+npx markdownlint-cli2 --fix "docs/**/*.md" "docs/**/*.mdx"
+```
 
 ## Useful Docusaurus docs
 

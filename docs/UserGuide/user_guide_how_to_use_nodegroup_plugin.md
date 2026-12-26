@@ -158,7 +158,7 @@ spec:
         - production
 ```
 
-2. **Create child queues that inherit affinity:**
+1. **Create child queues that inherit affinity:**
 
 ```yaml
 apiVersion: scheduling.volcano.sh/v1beta1
@@ -181,7 +181,7 @@ spec:
   # No affinity specified - inherits from root (through engineering)
 ```
 
-3. **Create child queues with custom affinity:**
+1. **Create child queues with custom affinity:**
 
 ```yaml
 apiVersion: scheduling.volcano.sh/v1beta1
@@ -329,6 +329,7 @@ spec:
    This implies that tasks in the "default" queue can only run on "groupname2".
 
 4. Generally, tasks run on "groupname1" first because it is a soft constraint. However, the scoring function comprises several plugins, so the task may sometimes run on "groupname2".
+
    ```yaml
    apiVersion: scheduling.volcano.sh/v1beta1
    kind: Queue
@@ -376,7 +377,7 @@ kubectl get queue <queue-name> -o yaml
 # Verify parent hierarchy and affinity inheritance
 ```
 
-2. Override restrictive inheritance:
+1. Override restrictive inheritance:
 
 ```yaml
 apiVersion: scheduling.volcano.sh/v1beta1
@@ -407,7 +408,7 @@ spec:
 kubectl logs -n volcano-system volcano-scheduler-xxx --tail=100 | grep -i nodegroup
 ```
 
-2. Verify queue configuration:
+1. Verify queue configuration:
 
 ```bash
 # List all queues with their hierarchy
@@ -430,7 +431,7 @@ kubectl get queues -o custom-columns=NAME:.metadata.name,PARENT:.spec.parent,WEI
 kubectl get queues -o custom-columns=NAME:.metadata.name,PARENT:.spec.parent
 ```
 
-2. Fix circular dependencies by updating parent references:
+1. Fix circular dependencies by updating parent references:
 
 ```yaml
 # Remove or correct circular parent relationships

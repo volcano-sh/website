@@ -11,7 +11,7 @@ To address the above issues, `Volcano descheduler` can evict Pods that do not co
 
 ## Features
 
-Volcano descheduler's capability is based on https://github.com/kubernetes-sigs/descheduler.git, with the following new features:
+Volcano descheduler's capability is based on [https://github.com/kubernetes-sigs/descheduler.git](https://github.com/kubernetes-sigs/descheduler.git), with the following new features:
 
 ### Descheduling via crontab or fixed interval
 
@@ -100,7 +100,7 @@ profiles:
       - LoadAware
 ```
 
-For the full configuration and parameter description of the `DefaultEvictor` plugin, please refer to: https://github.com/kubernetes-sigs/descheduler/tree/master#evictor-plugin-configuration-default-evictor.
+For the full configuration and parameter description of the `DefaultEvictor` plugin, please refer to: [https://github.com/kubernetes-sigs/descheduler/tree/master#evictor-plugin-configuration-default-evictor](https://github.com/kubernetes-sigs/descheduler/tree/master#evictor-plugin-configuration-default-evictor).
 
 `LoadAware` plugin parameter description:
 

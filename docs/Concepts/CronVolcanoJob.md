@@ -4,8 +4,11 @@ sidebar_position: 4
 ---
 
 ### Introduction
+
 Cron VolcanoJob, also known as cronvcjob or cronvj, is a custom resource type in Volcano. Users can now periodically create and run Volcano Jobs based on predefined schedules, similar to Kubernetes native CronJobs, enabling scheduled execution of batch computing tasks (such as AI and big data workloads).
+
 ### Example
+
 ```shell
 apiVersion: batch.volcano.sh/v1alpha1
 kind: CronJob
@@ -35,15 +38,21 @@ spec:
           action: RestartJob
       minAvailable: 1
 ```
+
 View Cron VolcanoJob
+
 ```shell
 kubectl get cronvcjob
 ```
+
 View created job instances
+
 ```shell
 kubectl get vcjob
 ```
+
 ### Key Fields
+
 * schedule
 
     Required. The cron schedule string for Volcano Job execution. Uses standard cron format.
@@ -55,9 +64,9 @@ kubectl get vcjob
 * concurrencyPolicy
 
     Optional. Specifies how to manage concurrent executions of jobs created by the Cron VolcanoJob. Must be one of the following:
-    *   Allow (default): Allow concurrent runs  
-    *   Forbid: Skip new run if previous job hasn‘t completed  
-    *   Replace: Cancel currently running job and start new
+  * Allow (default): Allow concurrent runs  
+  * Forbid: Skip new run if previous job hasn‘t completed  
+  * Replace: Cancel currently running job and start new
 
 <!-- -->
 
@@ -84,9 +93,11 @@ kubectl get vcjob
 <!-- -->
 
 ### Usage
+
 * Periodic Model Training
 
 Automatically start distributed model training tasks daily during off-peak hours, utilizing cluster idle time for large-scale machine learning training.
+
 ```shell
 apiVersion: batch.volcano.sh/v1alpha1
 kind: CronJob
@@ -113,6 +124,7 @@ spec:
 * Scheduled Resource Cleanup
 
 Clean up temporary data and log files every Sunday evening to free up cluster storage space.
+
 ```shell
 apiVersion: batch.volcano.sh/v1alpha1
 kind: CronJob

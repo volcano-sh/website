@@ -6,7 +6,6 @@ title: "Priority"
 
 The Priority Plugin provides the implementation of job and task sorting, as well as PreemptableFn—a function that calculates which jobs can be preempted. Jobs are sorted according to `priorityClassName`, and tasks are sorted in turn by `priorityClassName`, `createTime`, and `id`.
 
-
 ## How It Works
 
 The Priority plugin implements several key functions:
@@ -15,9 +14,7 @@ The Priority plugin implements several key functions:
 - **TaskOrderFn**: Compares two tasks and determines their relative priority by comparing `task.priorityClassName`, `task.createTime`, and `task.id` in order
 - **PreemptableFn**: Identifies tasks that can be preempted based on priority levels
 
-
 ![fair-share](/img/doc/fair-share.png)
-
 
 ## Scenario
 
