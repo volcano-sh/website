@@ -59,5 +59,3 @@ Query the status of the jobs in the cluster.
 ```
 kubectl get pods
 ```
-
-

@@ -109,6 +109,7 @@ helm repo update
 
 helm install volcano volcano-sh/volcano -n volcano-system --create-namespace --set custom.colocation_enable=true
 ```
+
 #### Install via Yaml
 
 Please follow this [document](https://github.com/volcano-sh/volcano?tab=readme-ov-file#quick-start-guide) to install Volcano, and then use the following command to install the Volcano agent.
@@ -363,11 +364,10 @@ The **Volcano Agent** defines a QoS resource model for online and offline jobs a
 In the egress network bandwidth isolation mechanism, the bandwidth usage of offline jobs is limited, especially when online jobs require more bandwidth. To achieve finer bandwidth control, three watermark parameters are typically defined to dynamically adjust the bandwidth allocation for offline jobs.
 
 | Watermark | Description | Default Value |
-|---------|------------|---------------|
+| --------- | ------------ | --------------- |
 | `onlineBandwidthWatermarkPercent` | The ratio of the online bandwidth watermark value to the node's base bandwidth.<br />`onlineBandwidthWatermark` = node base bandwidth × `onlineBandwidthWatermarkPercent` / 100 | 80 |
 | `offlineHighBandwidthPercent` | The ratio of the offline high bandwidth watermark value to the node's base bandwidth.<br />`offlineHighBandwidth` = node base bandwidth × `offlineHighBandwidthPercent` / 100.<br />Upper limit of bandwidth used by offline workloads when online usage is below `onlineBandwidthWatermarkPercent`.<br />Example: node = 100 Mbps, online = 80%, offline high = 40% → offline max = 40 Mbps | 40 |
 | `offlineLowBandwidthPercent` | The ratio of the offline low bandwidth watermark value to the node's base bandwidth.<br />`offlineLowBandwidth` = node base bandwidth × `offlineLowBandwidthPercent` / 100.<br />Upper limit of bandwidth used by offline workloads when online usage exceeds `onlineBandwidthWatermarkPercent`.<br />Example: node = 100 Mbps, online = 80%, offline low = 10% → offline max = 10 Mbps | 10 |
-
 
 #### Setting Node Network Bandwidth
 

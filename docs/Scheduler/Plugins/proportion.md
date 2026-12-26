@@ -7,6 +7,7 @@ title: "Proportion"
 The Proportion scheduling algorithm uses the concept of **Queue** to control the proportion of total resources allocated in the cluster. Each queue is allocated a certain proportion of cluster resources.
 
 For example, if there are three teams sharing a pool of resources on a cluster:
+
 - Team A can use up to 40% of the total cluster
 - Team B can use up to 30%
 - Team C can use up to 30%
@@ -39,6 +40,7 @@ The most typical scenario is when multiple development teams in a company share 
 ### Multi-service Mixed Scenarios
 
 In environments with diverse workloads:
+
 - **Computation-intensive**: AI business
 - **Network IO-intensive**: MPI and HPC business
 - **Storage-intensive**: Big data business
@@ -150,6 +152,7 @@ spec:
 ```
 
 In this configuration:
+
 - The queue is guaranteed at least 10 CPUs and 20Gi memory
 - It can use up to 50 CPUs and 100Gi memory when resources are available
 - Resources can be reclaimed from this queue when other queues need them

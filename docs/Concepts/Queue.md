@@ -4,8 +4,11 @@ sidebar_position: 1
 ---
 
 ## Introduction
+
 Queue is a collection of PodGroups, which adopts FIFO. It is also used as the basis for resource division.
+
 ## Example
+
 ```shell
 apiVersion: scheduling.volcano.sh/v1beta1
 kind: Queue
@@ -39,6 +42,7 @@ status:
 ```
 
 ## Key Fields
+
 * guarantee, *optional*
 
 guarantee indicates the resources reserved for all PodGroups in this queue. Other queues cannot use these reserved resources.
@@ -50,7 +54,7 @@ guarantee indicates the resources reserved for all PodGroups in this queue. Othe
 deserved indicates the expected resource amount for all PodGroups in this queue. If the allocated resources of this queue exceed the configured deserved value, the allocated resources can be reclaimed by other queues.
 
 > **Note**:
-> 
+>
 > 1. This field can only be configured when the capacity plugin is enabled, and must be less than or equal to the capability value. The proportion plugin uses weight to automatically calculate the queue's deserved value. For more information on using the capacity plugin, see: [capacity plugin user guide](../UserGuide/user_guide_how_to_use_capacity_plugin.md)
 > 2. If the allocated resources of a queue exceed its configured deserved value, the queue cannot reclaim resources from other queues
 
@@ -58,10 +62,10 @@ deserved indicates the expected resource amount for all PodGroups in this queue.
 
 `weight` indicates the **relative** weight of a queue in cluster resource division. The deserved resource amount is calculated as **(weight/total-weight) * total-resource**. `total-weight` is the total weight of all queues. `total-resource` is the total number of cluster resources. `weight` is a soft constraint.
 
-> **Note**: 
-> 
+> **Note**:
+>
 > 1. This field can only be configured when the proportion plugin is enabled. If weight is not set, it defaults to 1. The capacity plugin does not need this field.
-> 
+>
 > 2. This field is a soft constraint. The Deserved value is calculated based on weight. When other queues' resource usage is below their Deserved values, this queue can exceed its Deserved value by borrowing resources from other queues. However, when cluster resources become scarce and other queues need their borrowed resources for tasks, this queue must return the borrowed resources until its usage matches its Deserved value. This design ensures maximum utilization of cluster resources.
 
 * capability, *optional*
@@ -81,19 +85,31 @@ priority indicates the priority of this queue. During resource allocation and re
 This field is used to configure [hierarchical queues](../KeyFeatures/HierarchicalQueue.md). parent specifies the parent queue. If parent is not specified, the queue will be set as a child queue of the root queue by default.
 
 ## Status
+
 ### Open
+
 `Open` indicates that the queue is available and can accept new PodGroups.
+
 ### Closed
+
 `Closed` indicates that the queue is unavailable and cannot accept any new PodGroups.
+
 ### Closing
+
 `Closing` indicates that the queue is becoming unavailable. It is a transient state. A `Closing` queue cannot accept any new PodGroups.
+
 ### Unknown
+
 `Unknown` indicates that the queue status is unknown because of unexpected situations such as network jitter.
   
 ## Note
+
 #### default Queue
+
 When Volcano starts, it automatically creates queue `default` whose `weight` is `1`. Subsequent jobs that are not assigned to a queue will be assigned to queue `default`.
+
 #### root queue
+
 When Volcano starts, it also creates a queue named root by default. This queue is used when the [hierarchical queue](/docs/KeyFeatures/HierarchicalQueue) feature is enabled, serving as the root queue for all queues, with the default queue being a child queue of the root queue.
 
 > For more information on queue usage scenarios, please refer to [Queue Resource Management](/docs/KeyFeatures/QueueResourceManagement)

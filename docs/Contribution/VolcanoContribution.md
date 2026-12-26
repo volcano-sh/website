@@ -6,21 +6,21 @@ sidebar_position: 1
 
 Welcome to Volcano!
 
--   [Before You Start](#before-you-start)
-    -   [Code of Conduct](#code-of-conduct)
-    -   [Community discussions](#community-discussions)
-    -   [Community Expectations](#community-expectations)
--   [Getting Started](#getting-started)
--   [Your First Contribution](#your-first-contribution)
-    -   [Find Something to Work On](#find-something-to-work-on)
-        -   [Find a Good Topic](#find-a-good-topic)
-        -   [Work on an Issue](#work-on-an-issue)
-        -   [File an Issue](#file-an-issue)
--   [Contribution Workflow](#contribution-workflow)
-    -   [Open a Pull Request](#open-a-pull-request)
--   [Code Review](#code-review)
--   [Commit Message Format](#commit-message-format)
-    -   [Testing](#testing)
+- [Before You Start](#before-you-start)
+  - [Code of Conduct](#code-of-conduct)
+  - [Community discussions](#community-discussions)
+  - [Community Expectations](#community-expectations)
+- [Getting Started](#getting-started)
+- [Your First Contribution](#your-first-contribution)
+  - [Find Something to Work On](#find-something-to-work-on)
+    - [Find a Good Topic](#find-a-good-topic)
+    - [Work on an Issue](#work-on-an-issue)
+    - [File an Issue](#file-an-issue)
+- [Contribution Workflow](#contribution-workflow)
+  - [Open a Pull Request](#open-a-pull-request)
+- [Code Review](#code-review)
+- [Commit Message Format](#commit-message-format)
+  - [Testing](#testing)
 
 ## Before You Start
 
@@ -41,17 +41,15 @@ The community is committed to developing a system that helps running high-perfor
 
 - For details about the community roles, see [Community Membership](../Contribution/communitymembership). If you make significant contributions, you will have a more advanced role in the community.
 
-
 ## Getting Started
 
 - For more information on building and deployment, see [setup](../GettingStarted/Installation).
-
 
 ## Your First Contribution
 
 You can contribute in different areas, including filing issues, developing features, fixing critical bugs, and getting your work reviewed and merged.
 
-If you have any question about the development process, visit the [Slack Channel](https://cloud-native.slack.com/archives/C011GJDQS0N) ([sign up](https://join.slack.com/t/volcano-sh/shared_invite/enQtNTU5NTU3NDU0MTc4LTgzZTQ2MzViNTFmNDg1ZGUyMzcwNjgxZGQ1ZDdhOGE3Mzg1Y2NkZjk1MDJlZTZhZWU5MDg2MWJhMzI3Mjg3ZTk)) 
+If you have any question about the development process, visit the [Slack Channel](https://cloud-native.slack.com/archives/C011GJDQS0N) ([sign up](https://join.slack.com/t/volcano-sh/shared_invite/enQtNTU5NTU3NDU0MTc4LTgzZTQ2MzViNTFmNDg1ZGUyMzcwNjgxZGQ1ZDdhOGE3Mzg1Y2NkZjk1MDJlZTZhZWU5MDg2MWJhMzI3Mjg3ZTk))
 or join our [mailing list](https://groups.google.com/forum/#!forum/volcano-sh).
 
 #### Find Something to Work On
@@ -106,12 +104,10 @@ These `/command` options can be annotated to trigger auto-labeling and notificat
 
 To make it easier for your PRs to receive reviews,
 
-* Follow [good coding guidelines](https://github.com/golang/go/wiki/CodeReviewComments).
-* Write [good commit messages](https://chris.beams.io/posts/git-commit/).
-* Break down large chunks of modification into smaller unites that are logically independent and easy to understand.
-* Label your PRs properly so that they can be sent to appropriate reviewers. The bot will help you through the entire PR submission process.
-
-
+- Follow [good coding guidelines](https://github.com/golang/go/wiki/CodeReviewComments).
+- Write [good commit messages](https://chris.beams.io/posts/git-commit/).
+- Break down large chunks of modification into smaller unites that are logically independent and easy to understand.
+- Label your PRs properly so that they can be sent to appropriate reviewers. The bot will help you through the entire PR submission process.
 
 ### Commit Message Format
 
@@ -143,8 +139,8 @@ Note: If your pull request does not receive enough attention, you can reach out 
 
 After a PR is opened, the Volcano bot automatically performs multiple types of testing on it. The location of the test code and the environment requirements vary depending on the type of test.
 
-* Unit testing: used to check whether a specific function works properly. Unit test source code is in the same package as its corresponding source code. You can easily run it at local.
-* Integration testing: used to check the interactions between package components or between Volcano components and Kubernetes control plane components like API server. 
-* End-to-end ("E2E") testing: used to test system consistency. [Volcano E2E test](https://github.com/volcano-sh/volcano/tree/master/test/e2e).
+- Unit testing: used to check whether a specific function works properly. Unit test source code is in the same package as its corresponding source code. You can easily run it at local.
+- Integration testing: used to check the interactions between package components or between Volcano components and Kubernetes control plane components like API server.
+- End-to-end ("E2E") testing: used to test system consistency. [Volcano E2E test](https://github.com/volcano-sh/volcano/tree/master/test/e2e).
 
 Each PR has to pass all the test cases before it can be reviewed.

@@ -175,6 +175,7 @@ Based on the following network topology, this chapter will demonstrate how workl
 #### 3.3.1 Deploying Using Volcano Job With Network Topology Constraints Configured
 
 1. Create a Volcano job where each Pod requests the full CPU resources of one node. Example follows:
+
    ```yaml
    apiVersion: batch.volcano.sh/v1alpha1
    kind: Job
@@ -201,7 +202,9 @@ Based on the following network topology, this chapter will demonstrate how workl
                    limits:
                      cpu: "4"
    ```
+
 2. The scheduling result is as follows:
+
    ```shell
    $ kubectl get pod -owide
    NAME                        READY   STATUS    RESTARTS   AGE   IP             NODE
@@ -214,12 +217,14 @@ Based on the following network topology, this chapter will demonstrate how workl
    network-topology-job-t0-6   0/1     Pending   0          5s    <none>         <none>
    network-topology-job-t0-7   0/1     Pending   0          5s    <none>         <none>
    ```
+
    In this example, Pods within the Job cannot be scheduled across Tier 1 HyperNodes. The Job is scheduled to
    HyperNode1, which only has 4 nodes (Node4~Node7), so only 4 Pods are running.
 
 #### 3.3.2 Deploying Using Volcano Job With Network Topology Constraints And SubGroup Affinity Policy Configured
 
 1. Create a Volcano job where each Pod requests the full CPU resources of one node; and configure a SubGroup Affinity Policy to divide the 8 Pods within the Job into 2 partitions. Example follows:
+
    ```yaml
    apiVersion: batch.volcano.sh/v1alpha1
    kind: Job
@@ -252,7 +257,9 @@ Based on the following network topology, this chapter will demonstrate how workl
                    limits:
                      cpu: "4"
    ```
+
 2. The scheduling result is as follows:
+
    ```shell
    $ kubectl get pod -owide
    NAME                        READY   STATUS    RESTARTS   AGE   IP             NODE
@@ -265,11 +272,13 @@ Based on the following network topology, this chapter will demonstrate how workl
    network-topology-job-t0-6   1/1     Running   0          5s    192.168.0.16   node6
    network-topology-job-t0-7   1/1     Running   0          5s    192.168.0.17   node7
    ```
+
    In this example, the entire Job is scheduled within HyperNode2 (nodes Node0–Node7). The first partition, Pods Pod0–Pod3, is scheduled within HyperNode0 (nodes Node0–Node3). The second partition, Pods Pod4–Pod7, is scheduled within HyperNode1 (nodes Node4–Node7). Each partition satisfies its own network topology constraints.
 
 #### 3.3.3 Deploying Using Volcano Job Without Network Topology Constraints
 
 1. Create a Volcano job with two independent pods, where each Pod requests the full CPU resources of one node. Example follows:
+
    ```yaml
    apiVersion: batch.volcano.sh/v1alpha1
    kind: Job
@@ -293,12 +302,14 @@ Based on the following network topology, this chapter will demonstrate how workl
                    limits:
                      cpu: "4"
    ```
+
 2. The scheduling result is as follows:
+
    ```shell
    $ kubectl get pod -owide
    NAME                        READY   STATUS    RESTARTS   AGE   IP             NODE
    network-topology-job-t0-0   1/1     Running   0          5s    192.168.0.10   node0
    network-topology-job-t0-1   1/1     Running   0          5s    192.168.0.11   node1
    ```
+
    Since the resources are all idle, the first pod, i.e., network-topology-job-t0-0, will be scheduled to any node. It is node0 in this example. Then, the second pod, i.e., network-topology-job-t0-1, must be scheduled to node1, node2 or node3. It is node1 in this example. This is because the resource utilization of HyperNode0 is currently higher than HyperNode1.
-   

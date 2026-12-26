@@ -5,6 +5,7 @@ title: "Cooldown Protection Plugin User Guide"
 
 
 ## Background
+
 When we need to enable elastic training or serving, preemptible job's pods can be preempted or back to running repeatedly, if no cooldown protection set, these pods can be preempted again after they just started for a short time, this may cause service stability dropped.
 So we add "cdp" plugin to ensure preemptible job's pods can run for at least some time set by user.
 
@@ -117,7 +118,7 @@ spec:
 
 1. add annotations in volcano job in format below.
    1. `volcano.sh/preemptable` annotation indicates that job or task is preemptable
-   2. `volcano.sh/cooldown-time` annotation indicates cooldown time for the entire job or dedicated task. Value for the annotation indicates cooldown time, valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h". 
+   2. `volcano.sh/cooldown-time` annotation indicates cooldown time for the entire job or dedicated task. Value for the annotation indicates cooldown time, valid time units are "ns", "us" (or "µs"), "ms", "s", "m", "h".
 
         ```yaml
             volcano.sh/preemptable: "true"

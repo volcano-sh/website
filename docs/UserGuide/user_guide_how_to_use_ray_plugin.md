@@ -16,8 +16,9 @@ The Ray Plugin will do three things:
 * Create a service mapped to the ray head node container ports. (ex, submit a ray job, Access a ray dashboard and client server)
 
 > *Note*
-> - This plugin is based on the ray cli (Command Line Interface) and this guide use the [official ray docker image](https://hub.docker.com/r/rayproject/ray).
-> - **svc plugin is necessary** when you use the ray plugin.
+>
+> * This plugin is based on the ray cli (Command Line Interface) and this guide use the [official ray docker image](https://hub.docker.com/r/rayproject/ray).
+> * **svc plugin is necessary** when you use the ray plugin.
 
 ## Parameters of the Ray Plugin
 
@@ -34,11 +35,13 @@ The Ray Plugin will do three things:
 | 7   | clientServerPort | string | 10001         | No       | The port to open for the client server  | --clientServerPort=10001 |
 
 ## Examples
+>
 > This guide is based on the instructions provided in the [RayCluster Quick Start.](https://docs.ray.io/en/master/cluster/kubernetes/getting-started/raycluster-quick-start.html#step-4-run-an-application-on-a-raycluster)
 
 First, create a Ray cluster using the YAML manifest shown below.
-- For more details about Ray clusters, see the [Ray Cluster Key Concepts documentation](https://docs.ray.io/en/latest/cluster/key-concepts.html).
-- For more details about How to compose a ray cluster, see the [Launching an On-Premise Cluster](https://docs.ray.io/en/latest/cluster/vms/user-guides/launching-clusters/on-premises.html#on-prem).
+* For more details about Ray clusters, see the [Ray Cluster Key Concepts documentation](https://docs.ray.io/en/latest/cluster/key-concepts.html).
+* For more details about How to compose a ray cluster, see the [Launching an On-Premise Cluster](https://docs.ray.io/en/latest/cluster/vms/user-guides/launching-clusters/on-premises.html#on-prem).
+
 ```yaml
 apiVersion: batch.volcano.sh/v1alpha1
 kind: Job
@@ -91,6 +94,7 @@ ray-cluster-job-worker-1   1/1     Running   0          106s
 
 Along with the cluster, a `ray-cluster-job-head-svc` [Kubernetes service](https://kubernetes.io/docs/concepts/services-networking/service/) resource is also created.
 (`ray-cluster-job` `service` is created by `svc` plugin.)
+
 ```sh
 kubectl get service 
 ```
@@ -109,6 +113,7 @@ kubectl port-forward service/ray-cluster-job-head-svc 8265:8265 > /dev/null &
 ```
 
 Now that the Dashboard port is accessible, submit jobs to the RayCluster:
+
 ```sh
 # The following job's logs will show the Ray cluster's total resource capacity, including 2 CPUs.
 ray job submit --address http://localhost:8265 -- python -c "import ray; ray.init(); print(ray.cluster_resources())"
@@ -130,10 +135,10 @@ Next steps
     ray job stop raysubmit_W8nYZjW4HEFG6Mqa
 
 Tailing logs until the job exits (disable with --no-wait):
-2025-09-23 14:58:49,442	INFO job_manager.py:531 -- Runtime env is setting up.
-2025-09-23 14:59:00,106	INFO worker.py:1630 -- Using address 10.244.2.42:6379 set in the environment variable RAY_ADDRESS
-2025-09-23 14:59:00,144	INFO worker.py:1771 -- Connecting to existing Ray cluster at address: 10.244.2.42:6379...
-2025-09-23 14:59:00,161	INFO worker.py:1942 -- Connected to Ray cluster. View the dashboard at http://10.244.2.42:8265 
+2025-09-23 14:58:49,442 INFO job_manager.py:531 -- Runtime env is setting up.
+2025-09-23 14:59:00,106 INFO worker.py:1630 -- Using address 10.244.2.42:6379 set in the environment variable RAY_ADDRESS
+2025-09-23 14:59:00,144 INFO worker.py:1771 -- Connecting to existing Ray cluster at address: 10.244.2.42:6379...
+2025-09-23 14:59:00,161 INFO worker.py:1942 -- Connected to Ray cluster. View the dashboard at http://10.244.2.42:8265 
 {'memory': 16277940225.0, 'node:10.244.4.41': 1.0, 'object_store_memory': 6976260095.0, 'CPU': 30.0, 'node:10.244.3.42': 1.0, 'node:10.244.2.42': 1.0, 'node:__internal_head__': 1.0}
 
 ------------------------------------------

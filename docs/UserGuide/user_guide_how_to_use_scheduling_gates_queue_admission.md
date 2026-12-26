@@ -7,11 +7,9 @@ title: "Scheduling Gates Queue Admission User Guide"
 
 This page describes how to enable and use the `SchedulingGatesQueueAdmission` feature to prevent cluster autoscalers (such as [Cluster Autoscaler](https://github.com/kubernetes/autoscaler/tree/master/cluster-autoscaler) or [Karpenter](https://karpenter.sh/)) from triggering unnecessary scale-ups when pods are waiting for Volcano queue capacity.
 
-
-
 ## Problem
 
-Volcano marks pods as `Unschedulable` for any allocation failure, whether it's due to insufficient cluster resources (where autoscaling is appropriate) or queue capacity limits (where autoscaling is not needed). Cluster autoscalers cannot distinguish between these scenarios, causing unnecessary node scale-ups. 
+Volcano marks pods as `Unschedulable` for any allocation failure, whether it's due to insufficient cluster resources (where autoscaling is appropriate) or queue capacity limits (where autoscaling is not needed). Cluster autoscalers cannot distinguish between these scenarios, causing unnecessary node scale-ups.
 
 The problem is described in detail in the [design document](https://github.com/volcano-sh/volcano/blob/master/docs/design/scheduling-gates-queue-admission.md).
 

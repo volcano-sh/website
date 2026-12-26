@@ -38,7 +38,7 @@ Starting with KubeRay v1.5.1, all KubeRay resources (RayJob, RayCluster, and Ray
 To configure RayJob and RayCluster resources with Volcano scheduling, you can use the following labels in the metadata section:
 
 | Label | Description | Required |
-|-------|-------------|----------|
+| ------- | ------------- | ---------- |
 | `ray.io/priority-class-name` | Assigns a [Kubernetes](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/#priorityclass) priority class for pod scheduling | No |
 | `volcano.sh/queue-name` | Specifies the Volcano queue for resource submission | No |
 | `volcano.sh/network-topology-mode` | Configures network topology-aware scheduling mode | No |
@@ -54,7 +54,6 @@ KubeRay's integration with Volcano handles gang scheduling differently based on 
 This ensures that the gang scheduling constraints are properly maintained while allowing for flexible scaling behaviors based on your workload requirements.
 
 Below are setup examples with detailed explanations. For comprehensive configuration options, please refer to the [KubeRay Volcano Scheduler Documentation](https://docs.ray.io/en/latest/cluster/kubernetes/k8s-ecosystem/volcano.html#kuberay-integration-with-volcano).
-
 
 #### Setup Requirements
 
@@ -171,6 +170,7 @@ spec:
 ```
 
 Apply the configuration:
+
 ```bash
 kubectl apply -f ray-cluster-job.yaml
 ```

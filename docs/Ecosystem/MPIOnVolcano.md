@@ -23,8 +23,6 @@ Here is a simple 4-thread MPI program example.
 
 ![The working principle of MPI](/img/doc/mpi1.png)
 
-
-
 ### MPI on Volcano
 
 Create `mpi-example.yaml`.

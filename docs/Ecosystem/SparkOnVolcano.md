@@ -12,6 +12,7 @@ Spark is a fast and versatile big data cluster computing system. It provides hig
 ### Spark on Volcano
 
 Currently, there are two ways to support the integration of Spark on Kubernetes and volcano.
+
 - Spark on Kubernetes native support: maintained by the [Apache Spark community](https://github.com/apache/spark) and Volcano community
 - Spark Operator support: maintained by the [GoogleCloudPlatform community](https://github.com/GoogleCloudPlatform/spark-on-k8s-operator) and Volcano community
 
@@ -24,15 +25,15 @@ Spark on Kubernetes with Volcano as a custom scheduler is supported since Spark 
 Install Spark-Operator through Helm.
 
 ```
-$ helm repo add spark-operator https://googlecloudplatform.github.io/spark-on-k8s-operator
+helm repo add spark-operator https://googlecloudplatform.github.io/spark-on-k8s-operator
 
-$ helm install my-release spark-operator/spark-operator --namespace spark-operator --create-namespace
+helm install my-release spark-operator/spark-operator --namespace spark-operator --create-namespace
 ```
 
 To ensure that the Spark-Operator is up and running, check with the following directive.
 
 ```
-$ kubectl get po -nspark-operator
+kubectl get po -nspark-operator
 ```
 
 Here's the official `spark.yaml`.
@@ -83,6 +84,6 @@ spec:
 Deploy the Spark application and see the status.
 
 ```
-$ kubectl apply -f spark-pi.yaml
-$ kubectl get SparkApplication
+kubectl apply -f spark-pi.yaml
+kubectl get SparkApplication
 ```

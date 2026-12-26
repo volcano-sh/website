@@ -3,11 +3,13 @@ title: "Volcano Job Policy User Guide"
 ---
 
 ## Background
+
 `Policy` provides an API of volcano job and task lifecycle management for users. For example, in some scenarios, especially
 in AI, big data and HPC field, it is required to restart a job if any `master` or `worker` fails. Users can easily achieve that
 by configuring `policy` for the volcano job under `job.spec`.
 
 ## Key Points
+
 * Volcano allows users to configure a pair of `Event`(`Events`) and `Action` for a volcano job or a task. If the specified
 event(events) happens, the target action will be triggered. If timeout is configured, the target action will be executed after the timeout delay.
 * If the policy is configured under `job.spec` only, it will work for all tasks by default. If the policy is configured
@@ -38,7 +40,9 @@ the task policy.
 | 7  | `CompleteJob`      | Regard the job as completed. The unfinished pods will be killed.                                             |
 
 ## Examples
+
 1. Set a pair of `event` and `action`.
+
 ```yaml
 apiVersion: batch.volcano.sh/v1alpha1
 kind: Job
@@ -99,7 +103,8 @@ spec:
               resources: {}
           restartPolicy: Never
 ```
-2. Set a pair of `events` and `action`.
+1. Set a pair of `events` and `action`.
+
 ```yaml
 apiVersion: batch.volcano.sh/v1alpha1
 kind: Job
@@ -160,7 +165,8 @@ spec:
               resources: {}
           restartPolicy: Never
 ```
-3. Set a pair of `events` and `action`.
+1. Set a pair of `events` and `action`.
+
 ```yaml
 apiVersion: batch.volcano.sh/v1alpha1
 kind: Job

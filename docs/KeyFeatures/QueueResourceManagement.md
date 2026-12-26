@@ -11,42 +11,44 @@ sidebar_position: 5
 
 ### 1. Flexible Resource Configuration
 
-   * Supports multi-dimensional resource quota control (CPU, Memory, GPU, NPU, etc.)
-   * Provides three-level resource configuration mechanism:
-      * capability: Upper limit of queue resource usage
-      * deserverd: Deserved resource amount (when no other queues submit jobs, jobs in this queue can exceed the deserverd value; when multiple queues submit jobs and cluster resources are insufficient, resources exceeding the deserverd value can be reclaimed by other queues)
-      * guarantee: Reserved resource amount (reserved resources can only be used by this queue, other queues cannot use them)
+* Supports multi-dimensional resource quota control (CPU, Memory, GPU, NPU, etc.)
+* Provides three-level resource configuration mechanism:
+  * capability: Upper limit of queue resource usage
+  * deserverd: Deserved resource amount (when no other queues submit jobs, jobs in this queue can exceed the deserverd value; when multiple queues submit jobs and cluster resources are insufficient, resources exceeding the deserverd value can be reclaimed by other queues)
+  * guarantee: Reserved resource amount (reserved resources can only be used by this queue, other queues cannot use them)
 
-      > Recommendations and Notes: 
+      > Recommendations and Notes:
       >
       > 1. When configuring three-level resources, follow: guarantee ≤ deserverd ≤ capability;
       > 2. guarantee/capability can be configured as needed, deserverd value must be configured when capacity plugin is enabled;
       > 3. deserverd configuration recommendations: In peer queue scenarios, the sum of deserverd values of all queues equals the total cluster resources; In hierarchical queue scenarios, the sum of child queues' deserverd values equals the parent queue's deserverd value, but cannot exceed it.
       > 4. capability configuration notes: In hierarchical queue scenarios, child queue's capability value cannot exceed parent queue's capability value. If child queue's capability is not set, it will inherit parent queue's capability value.
 
-   * Supports dynamic resource quota adjustment
+* Supports dynamic resource quota adjustment
 
 ### 2. Hierarchical Queue Management
 
-   * Supports [hierarchical queue](/docs/KeyFeatures/HierarchicalQueue) structure
-   * Provides resource inheritance and isolation between parent and child queues
-   * Compatible with Yarn-style resource management mode, facilitating big data workload migration
-   * Supports cross-level queue resource sharing and reclamation
+* Supports [hierarchical queue](/docs/KeyFeatures/HierarchicalQueue) structure
+* Provides resource inheritance and isolation between parent and child queues
+* Compatible with Yarn-style resource management mode, facilitating big data workload migration
+* Supports cross-level queue resource sharing and reclamation
 
 ### 3. Intelligent Resource Scheduling
 
-   * Resource borrowing: Allows queues to use idle resources from other queues
-   * Resource reclamation: Prioritizes reclaiming excess resources when resources are tight
-   * Resource preemption: Ensures resource requirements for high-priority tasks
+* Resource borrowing: Allows queues to use idle resources from other queues
+* Resource reclamation: Prioritizes reclaiming excess resources when resources are tight
+* Resource preemption: Ensures resource requirements for high-priority tasks
 
 ### 4. Multi-tenant Isolation
 
-   * Strict resource quota control
-   * Priority-based resource allocation
-   * Prevents single tenant from over-consuming resources
+* Strict resource quota control
+* Priority-based resource allocation
+* Prevents single tenant from over-consuming resources
 
 ## Queue Scheduling Implementation
+
 ### Queue-related Actions
+
 Queue scheduling in Volcano involves the following core actions:
 
 1. `enqueue`: Controls job admission into queues, decides whether to allow new jobs based on queue resource quotas and current usage.
@@ -61,9 +63,11 @@ Queue scheduling in Volcano involves the following core actions:
 > enqueue action conflicts with reclaim/preempt actions. If enqueue action determines a podgroup is not allowed to enter the queue, vc-controller won't create pods in pending state, and reclaim/preempt actions won't execute.
 
 ### Queue Scheduling Plugins
+
 Volcano provides two core queue scheduling plugins:
 
 #### capacity plugin
+
 [capacity plugin](/docs/UserGuide/user_guide_how_to_use_capacity_plugin) supports setting queue's deserved resource amount through explicit configuration, as shown in this example:
 
 ```yaml
@@ -85,6 +89,7 @@ The capacity plugin enables quota control through precise resource configuration
 > **Note**: When using cluster autoscaling components like Cluster Autoscaler or Karpenter, total cluster resources change dynamically. In this case, using capacity plugin requires manual adjustment of queue's deserverd values to adapt to resource changes.
 
 #### proportion plugin
+
 Unlike the capacity plugin, the proportion plugin automatically calculates queue's deserved resource amount by configuring queue Weight values, without explicitly configuring deserverd values:
 
 ```yaml
@@ -100,6 +105,7 @@ spec:
 ```
 
 When total cluster resource is `total_resource`, each queue's deserverd value is calculated as:
+
 ```
 queue_deserved = (queue_weight / total_weight) * total_resource
 ```
@@ -110,7 +116,8 @@ Compared to capacity plugin, capacity plugin allows direct configuration of queu
 
 > **Important Note**: The actual deserverd value is dynamically adjusted. If calculated `queue_deserved` is greater than total resource requests of PodGroups waiting to be scheduled in the queue, the final deserverd value will be set to the total request amount to avoid over-reservation of resources and improve overall utilization.
 
-> **Note**: 
+> **Note**:
+>
 > 1. capacity plugin and proportion plugin must be used exclusively, they cannot be used simultaneously
 > 2. The choice between plugins depends on whether you want to set resource amounts directly (capacity) or calculate automatically through weights (proportion)
 > 3. After Volcano v1.9.0, capacity plugin is recommended as it provides more intuitive resource configuration
@@ -182,7 +189,9 @@ spec:
   deserved:
     cpu: 3
 ```
+
 or
+
 ```yaml
 # Using proportion plugin
 apiVersion: scheduling.volcano.sh/v1beta1
@@ -227,10 +236,10 @@ After submitting job3, system starts resource reclamation:
 
 This scenario works with both capacity plugin and proportion plugin:
 
-   * capacity plugin: Directly configure deserved values (default=1C, test=3C)
-   * proportion plugin: Configure weight values (default=1, test=3) resulting in the same deserved values
+* capacity plugin: Directly configure deserved values (default=1C, test=3C)
+* proportion plugin: Configure weight values (default=1, test=3) resulting in the same deserved values
 
-> **Note**: 
+> **Note**:
 >
 > 1. capacity plugin and proportion plugin must be used exclusively, they cannot be used simultaneously
 >

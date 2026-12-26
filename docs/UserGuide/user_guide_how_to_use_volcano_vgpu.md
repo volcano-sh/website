@@ -61,6 +61,7 @@ To enable vGPU scheduling, the following components must be set up based on the 
 volcano.sh/vgpu-memory: "89424"
 volcano.sh/vgpu-number: "8"
 ```
+
 * **Scheduler Config Update**:
 
 ```yaml

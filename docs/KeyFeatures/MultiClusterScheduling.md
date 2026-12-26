@@ -6,7 +6,7 @@ sidebar_position: 2
 ## Background
 
 With the rapid growth of enterprise business, a single Kubernetes cluster often cannot meet the demands of large-scale AI training and inference tasks.
-Users typically need to manage multiple Kubernetes clusters to achieve unified AI workload distribution, deployment, and management. 
+Users typically need to manage multiple Kubernetes clusters to achieve unified AI workload distribution, deployment, and management.
 Currently, many users are running Volcano across multiple clusters and using [Karmada](https://github.com/karmada-io/karmada) for management.
 To better support AI tasks in multi-cluster environments with features such as global queue management, task priority, and fair scheduling,
 the Volcano community has incubated the [Volcano Global](https://github.com/volcano-sh/volcano-global) sub-project.

@@ -22,7 +22,7 @@ After installed, update the scheduler configuration:
 kubectl edit cm -n volcano-system volcano-scheduler-configmap
 ```
 
-For volcano v1.8.2+(v1.8.2 excluded), use the following configMap 
+For volcano v1.8.2+(v1.8.2 excluded), use the following configMap
 
 ```yaml
 kind: ConfigMap
@@ -49,7 +49,7 @@ data:
       - name: binpack
 ```
 
-For volcano v1.8.2-(v1.8.2 included), use the following configMap 
+For volcano v1.8.2-(v1.8.2 included), use the following configMap
 
 ```yaml
 kind: ConfigMap
@@ -192,7 +192,7 @@ annotations:
   volcano.sh/predicate-time: "1593764466550835304"
 ```
 
-3. kubelet watches the pod bound to itself, and call allocate API to set env before running the container.
+1. kubelet watches the pod bound to itself, and call allocate API to set env before running the container.
 
 ```yaml
 env:

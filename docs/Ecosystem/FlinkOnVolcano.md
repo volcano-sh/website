@@ -26,8 +26,8 @@ java -version
 Download the package and go to the directory.
 
 ```
-$ wget https://www.apache.org/dyn/closer.lua/flink/flink-1.12.2/flink-1.12.2-src.tgz
-$ cd flink-1.12.2
+wget https://www.apache.org/dyn/closer.lua/flink/flink-1.12.2/flink-1.12.2-src.tgz
+cd flink-1.12.2
 ```
 
 ##### 2. Start a Cluster
@@ -35,7 +35,7 @@ $ cd flink-1.12.2
 Running the script completes the deployment of Flink on the cluster.
 
 ```bash
-$ ./bin/start-cluster.sh
+./bin/start-cluster.sh
 ```
 
 ##### 3. Submit a job
@@ -43,8 +43,8 @@ $ ./bin/start-cluster.sh
 Submit the job using the following instructions.
 
 ```bash
-$ ./bin/flink run examples/streaming/WordCount.jar
-$ tail log/flink-*-taskexecutor-*.out
+./bin/flink run examples/streaming/WordCount.jar
+tail log/flink-*-taskexecutor-*.out
 ```
 
 ### Flink on Volcano

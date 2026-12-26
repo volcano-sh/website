@@ -22,6 +22,7 @@ The Numa-aware plugin aims to address these limitations:
 - **Pod-level Topology Policies**: Supports topology policies at the pod level
 
 The plugin:
+
 1. Collects NUMA topology information from nodes
 2. Evaluates CPU and memory placement requirements
 3. Scores nodes based on NUMA affinity
@@ -87,6 +88,7 @@ tiers:
 ### Node with NUMA Topology
 
 A typical NUMA node might have:
+
 - 2 NUMA nodes
 - Each with 16 CPU cores
 - Each with 64GB memory
@@ -127,6 +129,7 @@ spec:
 ```
 
 In this example:
+
 - The job requests 8 CPUs and 32GB memory
 - The NUMA policy requires all resources from a single NUMA node
 - The scheduler will find a node that can satisfy this requirement from a single NUMA node
@@ -159,7 +162,7 @@ spec:
 The plugin supports several topology policies:
 
 | Policy | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `none` | No NUMA preference |
 | `best-effort` | Try to place on optimal NUMA node, but don't fail if not possible |
 | `restricted` | Only place on nodes that can satisfy the NUMA requirement |

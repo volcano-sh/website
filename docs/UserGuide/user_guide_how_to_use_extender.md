@@ -10,16 +10,18 @@ title: "Extender User Guide"
 
 Refer to [Install Guide](https://github.com/volcano-sh/volcano/blob/master/installer/README.md) to install volcano.
 
-#### 2. Deploy extender 
+#### 2. Deploy extender
 
 Deploy extender into kubernetes cluster. Extender needs to expose domain name or IP address and verbs that can be provided.
 
 #### 3. Update Volcano configuration
+
 ```shell script
 kubectl edit cm -n volcano-system volcano-scheduler-configmap
 ```
 
 Users can view the meaning of the parameters through the [documentation](https://github.com/volcano-sh/volcano/blob/master/docs/design/extender.md)
+
 ```yaml
 kind: ConfigMap
 apiVersion: v1
@@ -53,4 +55,5 @@ data:
 ```
 
 ### Verify Extender is working
+
   The user can see in the log something like : `Initialize extender plugin with configuration : {your configuration}`

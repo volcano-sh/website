@@ -22,7 +22,7 @@ After installed, update the scheduler configuration:
 kubectl edit cm -n volcano-system volcano-scheduler-configmap
 ```
 
-For volcano v1.8.2+(v1.8.2 excluded), use the following configMap 
+For volcano v1.8.2+(v1.8.2 excluded), use the following configMap
 
 ```yaml
 kind: ConfigMap
@@ -49,7 +49,7 @@ data:
       - name: binpack
 ```
 
-For volcano v1.8.2-(v1.8.2 included), use the following configMap 
+For volcano v1.8.2-(v1.8.2 included), use the following configMap
 
 ```yaml
 kind: ConfigMap
@@ -75,7 +75,7 @@ data:
       - name: binpack
 ```
 
-#### 2. Install from release package.
+#### 2. Install from release package
 
 Same as above, after installed, update the scheduler configuration in `volcano-scheduler-configmap` configmap.
 
@@ -87,7 +87,7 @@ Please refer to [volcano device plugin](https://github.com/volcano-sh/devices/bl
 
 ### Verify environment is ready
 
-Check the node status, it is ok  `volcano.sh/gpu-number` is included in the allocatable resources. 
+Check the node status, it is ok  `volcano.sh/gpu-number` is included in the allocatable resources.
 
 ```shell script
 $ kubectl get node {node name} -oyaml
@@ -117,6 +117,7 @@ Allocatable:
 ### Running Jobs With Multiple GPU Cards
 
 Jobs can have multiple exclusive NVIDIA GPUs cards via defining container level resource requirements `volcano.sh/gpu-number`:
+
 ```shell script
 $ cat <<EOF | kubectl apply -f -
 apiVersion: v1
@@ -144,9 +145,10 @@ NVIDIA_VISIBLE_DEVICES=0
 VOLCANO_GPU_ALLOCATED=1
 ...
 ```
-### Understanding How Multiple GPU Cards Requirement Works 
 
-The main architecture is similar as the previous, but the gpu-index results of each pod will be a list of gpu cards index. 
+### Understanding How Multiple GPU Cards Requirement Works
+
+The main architecture is similar as the previous, but the gpu-index results of each pod will be a list of gpu cards index.
 
 ![gpu_number](/img/gpu-virtualization/gpu-number.png)
 
@@ -160,7 +162,7 @@ annotations:
   volcano.sh/predicate-time: "159376446655083530"
 ```
 
-3. kubelet watches the pod bound to itself, and calls allocate API to set env before running the container.
+1. kubelet watches the pod bound to itself, and calls allocate API to set env before running the container.
 
 ```yaml
 env:

@@ -59,19 +59,23 @@ tiers:
 ## Example
 
 Consider a cluster with the following resources:
+
 - 100 CPUs
 - 400 GB Memory
 
 And two jobs:
+
 - **Job A**: Each task requires 2 CPUs and 8 GB Memory
 - **Job B**: Each task requires 1 CPU and 32 GB Memory
 
 For Job A:
+
 - CPU share per task: 2/100 = 2%
 - Memory share per task: 8/400 = 2%
 - Dominant resource: CPU and Memory are equal (2%)
 
 For Job B:
+
 - CPU share per task: 1/100 = 1%
 - Memory share per task: 32/400 = 8%
 - Dominant resource: Memory (8%)

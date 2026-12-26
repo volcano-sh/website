@@ -343,6 +343,7 @@ kubectl logs -n volcano-system deployment/volcano-scheduler | grep "resource-str
 ```
 
 Expected output:
+
 ```
 Initialize resource-strategy-fit plugin with configuration: {resourceStrategyFitWeight: 10, resources: {...}}
 ```

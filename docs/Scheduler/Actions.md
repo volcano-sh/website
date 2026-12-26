@@ -15,8 +15,7 @@ Enqueue action is the preparatory stage in the scheduling process. Only when the
 
 > Note: There is a conflict between enqueue action and preempt/reclaim action. If both enqueue action and preempt/reclaim action are configured, and enqueue action determines that the job cannot be queued, it may result in failure to generate Pending state Pods, thus failing to trigger preempt/reclaim action.
 
-
-### Allocate 
+### Allocate
 
 #### Overview
 
@@ -62,6 +61,6 @@ Reclaim action is a **cross-queue** resource reclamation step in the scheduling 
 - Resource utilization optimization: Through the cross-queue resource reclamation mechanism, the cluster can improve overall resource utilization while ensuring SLA for high-priority businesses. When a high-priority Queue lacks resources, it can reclaim resources from low-priority Queues to ensure resource requirements for critical businesses.
 
 > Note:
-> 
+>
 > 1. Reclaim checks multiple conditions during execution: whether the target Queue is reclaimable, whether the task can be reclaimed (Preemptable), whether the job's running requirements can be met after resource reclamation, etc., to ensure the rationality of resource reclamation.
 > 2. To make jobs in a Queue reclaimable by other Queues, the reclaimable field in the Queue's spec must be set to true.

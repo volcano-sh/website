@@ -3,14 +3,19 @@ title: "Tutorials"
 sidebar_position: 2
 ---
 This section provides guidance to help you quickly get started with Volcano, from deploying a basic Volcano Job/Deployment, to integrating with Volcano Queues
+
 ## Prerequisites
+
 A Kubernetes cluster with Volcano components needs to be installed successfully. If you haven't installed Volcano yet, please refer to [Installation](../GettingStarted/Installation).
 
 ## Quick Start: Deploy a Volcano Job
+
 This quick start guide will walk you through deploying a simple Volcano Job. By default, Volcano Jobs use the default queue if no specific queue is provided.
 
 ### Step 1: Create a Volcano Job
+
 Create a file named vcjob-quickstart.yaml with the following content:
+
 ```shell
 # vcjob-quickstart.yaml
 apiVersion: batch.volcano.sh/v1alpha1
@@ -49,13 +54,16 @@ spec:
                   cpu: 1
           restartPolicy: Never
 ```
-This job creates three pods and schedules the pods together as a group. The pod template uses a simple busybox container and sleeps for 100 seconds. 
-If the pod is completed, the job will also convert to completed state. 
+
+This job creates three pods and schedules the pods together as a group. The pod template uses a simple busybox container and sleeps for 100 seconds.
+If the pod is completed, the job will also convert to completed state.
 
 ### Step 2: Monitor the Job and Pod Status
+
 You can observe the progress of your VolcanoJob and its associated Pod.
 
 First, check the VolcanoJob status. You should see output similar to this (the exact timestamps and UIDs will differ):
+
 ```shell
 # kubectl get vcjob quickstart-job -oyaml
 apiVersion: batch.volcano.sh/v1alpha1
@@ -125,7 +133,9 @@ Next, check the status of the Pod created by the Volcano Job:
 ```bash
 kubectl get pod -l volcano.sh/job-name=quickstart-job
 ```
+
 Initially, the pod will be in a Running state. After about 100 seconds, the busybox container will exit, and the pods' status will change to Completed.
+
 ```
 NAME                               READY   STATUS      RESTARTS   AGE
 quickstart-job-completion-task-0   0/1     Completed   0          3m59s
@@ -133,8 +143,9 @@ quickstart-job-completion-task-1   0/1     Completed   0          3m59s
 quickstart-job-completion-task-2   0/1     Completed   0          3m59s
 ```
 
-Once the Pod completes, the `TaskCompleted` policy within the VolcanoJob will trigger the `CompleteJob` action. 
+Once the Pod completes, the `TaskCompleted` policy within the VolcanoJob will trigger the `CompleteJob` action.
 This will transition the VolcanoJob's phase to Completed:
+
 ```yaml
 apiVersion: batch.volcano.sh/v1alpha1
 kind: Job
@@ -155,11 +166,14 @@ status:
 ```
 
 ## Deploy Standard Kubernetes Workloads (Deployment, StatefulSet, etc.)
-Volcano seamlessly integrates with standard Kubernetes workloads like Deployment, StatefulSet, and others, extending their scheduling capabilities. 
+
+Volcano seamlessly integrates with standard Kubernetes workloads like Deployment, StatefulSet, and others, extending their scheduling capabilities.
 This means you can leverage Volcano's advanced features, such as gang scheduling. With gang scheduling, you can specify a minimum number of pods that must be schedulable as a group before any pods from that workload are launched.
 
 ### Step 1: Create a Deployment with group-min-member Annotation
+
 Let's create a Deployment that expects 3 replicas but requires at least 2 pods to be schedulable as a group by Volcano.
+
 ```yaml
 # deployment-with-minmember.yaml
 apiVersion: apps/v1
@@ -199,14 +213,17 @@ spec:
 
 ### Step 2: Observe the Automatically Created PodGroup and Pods
 
-When you apply a Deployment (or StatefulSet) with the `scheduling.volcano.sh/group-min-member` annotation, Volcano automatically creates a PodGroup resource. 
+When you apply a Deployment (or StatefulSet) with the `scheduling.volcano.sh/group-min-member` annotation, Volcano automatically creates a PodGroup resource.
 This PodGroup is responsible for enforcing the gang scheduling constraints for the pods belonging to your workload.
 
 Check the PodGroup status:
+
 ```bash
 kubectl get pg podgroup-[UID of Replicaset] -oyaml
 ```
+
 You should see output similar to this:
+
 ```yaml
 apiVersion: scheduling.volcano.sh/v1beta1
 kind: PodGroup
@@ -241,14 +258,18 @@ status:
   phase: Running
   running: 3
 ```
-You will observe that Volcano's scheduler ensures that at least minMember (2 in this example) pods can be scheduled together before it allows any pods from this deployment to be launched. 
+
+You will observe that Volcano's scheduler ensures that at least minMember (2 in this example) pods can be scheduled together before it allows any pods from this deployment to be launched.
 If there aren't enough resources for these pods, these pods will keep pending.
 
 ## Deploy Workloads with Custom Queues
+
 ### Step 1: Create a Custom Queue
+
 Let's create a queue named "development-queue" with a specific CPU capability. Jobs assigned to this queue will contend for resources defined by its capability.
 
 Create a file named queue.yaml:
+
 ```yaml
 # queue.yaml
 apiVersion: scheduling.volcano.sh/v1beta1
@@ -261,11 +282,15 @@ spec:
   capability:
     cpu: 2
 ```
+
 Create the queue in your cluster:
+
 ```bash
 kubectl create -f queue.yaml
 ```
+
 A new queue will be created and turn to Open state:
+
 ```yaml
 # kubectl get queue development-queue -oyaml
 apiVersion: scheduling.volcano.sh/v1beta1
@@ -288,9 +313,11 @@ status:
 ```
 
 ### Step 2: Create a Volcano Job using the Custom Queue
+
 Now, let's create a VolcanoJob that explicitly uses our development-queue.
 
 Create a file named vcjob-with-queue.yaml and apply it:
+
 ```yaml
 # vcjob-with-queue.yaml
 apiVersion: batch.volcano.sh/v1alpha1
@@ -323,12 +350,17 @@ spec:
                   cpu: 1
           restartPolicy: Never
 ```
+
 ### Step 3: Check the Status of the Custom Queue
+
 You can monitor the status of your custom queue to see how many resources have been allocated
+
 ```bash
 kubectl get queue development-queue -oyaml
 ```
+
 Expected output:
+
 ```yaml
 apiVersion: scheduling.volcano.sh/v1beta1
 kind: Queue
@@ -350,8 +382,3 @@ status:
   state: Open
 
 ```
-
-
-
-
-

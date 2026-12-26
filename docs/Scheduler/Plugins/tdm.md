@@ -71,6 +71,7 @@ tiers:
 | `tdm.revocable-zone.<zone-name>` | Time window for a revocable zone | `<start-cron>:<end-cron>` |
 
 The time windows are specified using cron expressions:
+
 - `0 8 * * *` means "at 8:00 AM every day"
 - `0 18 * * *` means "at 6:00 PM every day"
 
@@ -134,6 +135,7 @@ spec:
 ```
 
 In this example:
+
 - The job is marked as preemptable
 - It can be scheduled on revocable nodes during the configured time window
 - It will be evicted when the time window ends

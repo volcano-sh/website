@@ -7,13 +7,13 @@ The easiest way to get started with Volcano is to download the [release](https:/
 
 ## Prerequisites
 
- - Kubernetes 1.12+ with CRD support.
+- Kubernetes 1.12+ with CRD support.
 
 ## Installation Modes
- - Install with YAML files
- - Install from code
- - Install with Helm
 
+- Install with YAML files
+- Install from code
+- Install with Helm
 
 ### Install with YAML files
 
@@ -24,7 +24,6 @@ kubectl apply -f https://raw.githubusercontent.com/volcano-sh/volcano/master/ins
 ```
 
 You can also replace `master` of above url with specific tag/branch (such as `release-1.10` branch for latest v1.10.x version, `v1.10.0` tag for v1.10.0 version) to install Volcano with specific version.
-
 
 ### Install from code
 
@@ -37,7 +36,6 @@ cd volcano
 
 ./hack/local-up-volcano.sh
 ```
-
 
 ### Install with Helm
 
@@ -54,6 +52,7 @@ helm install volcano volcano-sh/volcano -n volcano-system --create-namespace
 ```
 
 The output is as follows after executing the above command.
+
 ```
 NAME: volcano
 LAST DEPLOYED: Tue Sep 29 10:18:44 2024
@@ -70,8 +69,7 @@ For more information on volcano, visit:
 https://volcano.sh/
 ```
 
-
-## Verify status of Volcano components.
+## Verify status of Volcano components
 
 ```shell
 # kubectl get all -n volcano-system
